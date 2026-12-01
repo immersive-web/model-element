@@ -552,6 +552,12 @@ Failure to fetch or decode the selected resource MUST follow
 [[#model-fetch-failures]] and [[#model-poster-display]]. It MUST NOT, by itself,
 cause selection of a later <{source}> element.
 
+Note: As for <{picture}> in [[HTML#the-source-element|HTML's source element definition]],
+if a <{source}> element's <{source/type}> attribute is not specified, the user agent
+will not select a different <{source}> element if it discovers after fetching that
+it does not support the model format. Providing <{source/type}> allows unsupported
+formats to be skipped before fetching.
+
 Note: Unlike <{picture}>, media queries are evaluated when model source selection
 runs. Changes in the environment alone do not trigger source selection. Unlike
 <{audio}> and <{video}>, changing an existing <{source}>'s attributes can change
