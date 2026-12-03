@@ -288,6 +288,7 @@ interface HTMLModelElement : HTMLElement {
 
   attribute USVString environmentMap;
   readonly attribute Promise&lt;undefined&gt; environmentMapReady;
+  attribute DOMMatrixReadOnly environmentMapRotation;
 
   [Reflect=stagemode] attribute DOMString stageMode;
 };
@@ -661,6 +662,84 @@ model, and lit by an image-based light.
 If provided, an environment map MUST be interpreted as an equirectangular environment map.
 If an {{HTMLModelElement/environmentMap}} is not specified, the User Agent MUST provide
 an appropriate map.
+
+### Environment map rotation ### {#environment-map-rotation}
+
+The {{HTMLModelElement/environmentMapRotation}} attribute controls the orientation
+of the environment map used for image-based lighting, including a map provided
+by the user agent. It is exposed only as an IDL attribute.
+
+Each <{model}> element has a <dfn noexport>stored environment map rotation</dfn>,
+initially a {{DOMMatrixReadOnly}} representing the identity matrix with
+{{DOMMatrixReadOnly/is2D}} set to false.
+
+The matrix rotates environment directions from the map's unrotated orientation
+into [=element space=], using that space's right-handed, Y-up axes. It supports
+rotation around any axis and is independent of {{HTMLModelElement/entityTransform}}.
+For a direction from a model surface toward the environment in [=element space=],
+the corresponding lookup direction in the unrotated map MUST be obtained by
+applying the inverse of the [=stored environment map rotation=]. Direction
+vectors are represented as points with W set to zero and transformed using
+the [=transform a point with a matrix=] algorithm in [[GEOMETRY-1]].
+
+A <dfn noexport>pure rotation matrix</dfn> is a 4×4 matrix that satisfies all of
+the following requirements:
+
+  - All 16 components are finite.
+  - `m14`, `m24`, `m34`, `m41`, `m42`, and `m43` are zero, and `m44` is one.
+  - The upper-left 3×3 submatrix has mutually orthogonal unit-length columns
+    and determinant +1.
+
+The identity matrix satisfies these requirements. The requirements exclude
+translation, shear, perspective, reflection, and scaling that changes lengths.
+The user agent MAY account for floating-point
+rounding when checking column lengths, orthogonality, and the determinant. It
+MUST NOT replace a non-rotation transform with a rotation approximation.
+
+<div class="algorithm" data-algorithm="get-model-environment-map-rotation">
+
+The {{HTMLModelElement/environmentMapRotation}} getter steps are:
+
+  1. Return this element's [=stored environment map rotation=].
+
+</div>
+
+<div class="algorithm" data-algorithm="set-model-environment-map-rotation">
+
+The {{HTMLModelElement/environmentMapRotation}} setter steps, given |value|, are:
+
+  1. Let |element| be this <{model}> element.
+  1. Let |matrix| be a copy of |value|'s 16 matrix components.
+  1. If |matrix| is not a [=pure rotation matrix=], throw a
+    {{NotSupportedError}} exception.
+  1. Let |rotation| be a new {{DOMMatrixReadOnly}} initialized with the
+    components of |matrix|, with {{DOMMatrixReadOnly/is2D}} set to false.
+  1. Set |element|'s [=stored environment map rotation=] to |rotation|.
+
+</div>
+
+If the setter throws, the stored rotation and the lighting MUST remain unchanged.
+Mutating the assigned matrix afterwards MUST NOT change the stored rotation.
+A previously returned {{DOMMatrixReadOnly}} remains unchanged after a subsequent
+assignment.
+
+The attribute can be set before the model or environment map is loaded. Changing
+the rotation MUST NOT initiate another resource load or replace
+{{HTMLModelElement/environmentMapReady}}. Changes SHOULD affect lighting on the
+next rendered frame. Changing the model resource or environment map, or
+recreating the renderer, MUST preserve the [=stored environment map rotation=].
+
+<div class="example" id="example-environment-map-rotation">
+
+The existing {{DOMMatrixReadOnly/rotate()}} method creates rotations around
+the X, Y, and Z axes, with angles expressed in degrees:
+
+```js
+const model = document.querySelector("model");
+model.environmentMapRotation = new DOMMatrix().rotate(15, 180, 10);
+```
+
+</div>
 
 ## Model pose ## {#model-pose}
 
