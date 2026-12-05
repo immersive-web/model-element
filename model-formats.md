@@ -1,6 +1,6 @@
 # Formats and sizing for the HTML `<model>` element
 
-This proposal defines a browser profile for model formats and real-world sizing. A conforming browser must implement the required GLB, USDZ, and STL capabilities below. Individual assets use the features they need.
+This proposal defines the model formats and real-world sizing requirements for `<model>`. A conforming browser must implement the required GLB, USDZ, and STL capabilities below. Individual assets use the features they need.
 
 | Format | Role in this proposal | File extension | MIME type | Real-world length mapping |
 | --- | --- | --- | --- | --- |
@@ -16,7 +16,11 @@ Model dependencies must be contained in the model file or its package. A model t
 
 ## GLB
 
-This profile uses self-contained GLB 2.0 files with geometry and textures embedded in the binary chunk. Core glTF provides triangle meshes, metallic-roughness materials, PNG and JPEG textures, skins, morph targets, and animation. glTF defines meters and a Y-up coordinate system. [glTF 2.0 specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html)
+GLB is the binary file format for glTF 2.0. It stores the glTF document in a JSON chunk and can store resource data in a binary (BIN) chunk. The format permits external resource URIs. Standalone glTF JSON (`.gltf`, `model/gltf+json`) can also be self-contained by embedding resources as `data:` URIs. [glTF 2.0 specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) · [Binary glTF file format](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#glb-file-format-specification)
+
+For `<model>`, glTF assets must use self-contained GLB files (`.glb`, `model/gltf-binary`). The BIN chunk holds resource data such as geometry, image bytes, and animation samples. The JSON chunk describes the scene and references that data.
+
+Core glTF provides triangle meshes, metallic-roughness materials, PNG and JPEG textures, skins, morph targets, and animation. glTF defines meters and a Y-up coordinate system. [glTF 2.0 specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html)
 
 ### Required browser support
 
@@ -46,7 +50,7 @@ The following capabilities are also required for browsers. Assets in this profil
 
 ### Asset validation
 
-Embed buffer data in the GLB binary chunk and reference images through buffer views. A `uri` field on a buffer or image is invalid, including a `data:` URI. The browser must reject a GLB that contains any such field.
+Embed all buffer data in the GLB BIN chunk and reference images through buffer views. The browser must reject the entire file if any buffer or image has a `uri` field. This applies to absolute URLs, relative paths, and embedded `data:` URIs.
 
 ## USDZ
 
