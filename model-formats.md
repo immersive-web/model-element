@@ -52,13 +52,12 @@ Conforming browsers must implement the following extensions and accept them in b
 
 Assets using `KHR_mesh_quantization` must declare it in `extensionsRequired`. Assets using Basis Universal textures in KTX2 or WebP textures declare `KHR_texture_basisu` or `EXT_texture_webp`, respectively. For `KHR_materials_pbrSpecularGlossiness`, the required rendering subset maps the diffuse color and texture to base color, sets metallic to zero, and sets roughness to `1 − glossiness`. [Khronos glTF registry](https://registry.khronos.org/glTF/)
 
-The following capabilities are also required for browsers. Assets in this profile declare these three extensions only in `extensionsUsed`.
+The following capabilities are also required for browsers. Assets in this profile declare these extensions only in `extensionsUsed`.
 
 | Extension | Required behavior |
 | --- | --- |
 | `KHR_animation_pointer` | Animate node translation, rotation, scale, and visibility, plus core material factors and texture transforms. |
 | `KHR_node_visibility` | Apply node visibility and allow it to be animated through `KHR_animation_pointer`. |
-| `MOZ_lightmap` | Sample a baked lightmap and apply its intensity. |
 
 ### Asset validation
 
