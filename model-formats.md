@@ -1,14 +1,14 @@
 # Formats and sizing for the HTML `<model>` element
 
-This proposal defines a browser profile for model formats and real-world sizing. A conforming browser must implement the required GLB and USDZ capabilities below. Individual assets use the features they need.
+This proposal defines a browser profile for model formats and real-world sizing. A conforming browser must implement the required GLB, USDZ, and STL capabilities below. Individual assets use the features they need.
 
 | Format | Role in this proposal | File extension | MIME type | Real-world length mapping |
 | --- | --- | --- | --- | --- |
 | Binary glTF 2.0 (GLB) | Baseline | `.glb` | `model/gltf-binary` | 1 meter per unit, defined by glTF. |
 | Universal Scene Description package (USDZ) | Baseline | `.usdz` | `model/vnd.usdz+zip` | Use the stage's `metersPerUnit`. The default is 0.01 meters per unit (1 centimeter). |
-| Stereolithography (STL) | Proposed addition | `.stl` | `model/stl` | Proposed default of 0.001 meters per unit (1 millimeter). |
+| Stereolithography (STL) | Baseline | `.stl` | `model/stl` | 0.001 meters per unit (1 millimeter), defined by this profile. |
 
-GLB and USDZ carry real-world dimensions through their unit conventions. A 10 cm span is `0.1` units in GLB, `10` units in USDZ at the default scale, and `100` units in STL under the proposed rule. These are model-space dimensions before viewport fitting or immersive placement scaling.
+GLB and USDZ carry real-world dimensions through their unit conventions. A 10 cm span is `0.1` units in GLB, `10` units in USDZ at the default scale, and `100` units in STL. These are model-space dimensions before viewport fitting or immersive placement scaling.
 
 ## External assets
 
@@ -69,17 +69,47 @@ USDZ expresses these capabilities through USD schemas and shader nodes. Conformi
 
 Textures used by the selected scene must resolve to entries in the same USDZ archive. Missing entries, external URLs or paths, and references to another package are invalid and cause rejection. The profile uses a single composed root layer. A selected scene that depends on sublayers, payloads, or references to another USD layer must be rejected.
 
-## STL (proposed)
+## STL
 
-STL stores tessellated triangle geometry in ASCII or binary form. Its coordinates are unitless, so the file leaves the intended physical scale to the application. [W3C discussion](https://www.w3.org/2026/12/01-immersive-web-minutes.html#5634)
+STL stores tessellated triangle geometry in ASCII or binary form. A conforming browser must support both encodings in `<model>`. The format reference describes the 3D Systems STL layout. This profile specifies byte order and sizing for interoperable web assets. [The StL Format](https://www.fabbers.com/tech/STL_Format) · [IANA model/stl registration](https://www.iana.org/assignments/media-types/model/stl) · [Portability discussion](https://github.com/immersive-web/model-element/issues/192)
 
-### Proposed sizing rule
+### Binary encoding
 
-Interpret each coordinate unit as **1 millimeter**. Convert to model-space meters by multiplying each coordinate by `0.001`. Orbit previews can frame the mesh using its bounds with their own display scale. The discussion identified millimeters as a common convention in 3D printing and called for verifying it with STL vendors. [W3C discussion](https://www.w3.org/2026/12/01-immersive-web-minutes.html#5634)
+| Field | Size and encoding |
+| --- | --- |
+| Header | 80 bytes. The reader ignores the contents. |
+| Facet count | A 4-byte unsigned little-endian integer, `N`. |
+| Facet records | `N` records of 50 bytes each. Each record stores the normal, then three vertices. Each vector has X, Y and Z components stored as little-endian IEEE 754 binary32 values. The final two bytes are the facet attribute field. |
+
+The file length must equal `84 + 50 × N` bytes. Identify binary STL by this layout even if the header begins with the ASCII bytes for `solid`. Authors must write zero in the facet attribute field. Readers ignore its value, including vendor-specific color data, and consume exactly two attribute bytes per facet.
+
+### ASCII encoding
+
+The text must contain one or more `solid` blocks. A block starts with `solid` and ends with `endsolid`. Either keyword can be followed by a name on the same line. Each facet has the following form.
+
+```text
+facet normal nx ny nz
+  outer loop
+    vertex x1 y1 z1
+    vertex x2 y2 z2
+    vertex x3 y3 z3
+  endloop
+endfacet
+```
+
+Keywords are lowercase. Numbers use decimal notation with an optional sign and exponent. Readers must accept ASCII whitespace between tokens, UTF-8 solid names and an optional UTF-8 byte-order mark at the beginning of the file.
+
+### Geometry validation
+
+All vertex and normal components must be finite. The vertex order defines the facet orientation by the right-hand rule. Derive the normal from the vertex order, including when the stored normal is zero. Discard zero-area facets and reject a file with no remaining triangles.
+
+### Sizing
+
+STL coordinates are unitless. Interpret each coordinate unit as **1 millimeter** and convert to model-space meters by multiplying each coordinate by `0.001`. Preserve the asset's coordinate axes and origin. Orbit previews can frame the mesh using its bounds with their own display scale. The discussion identified millimeters as a common convention in 3D printing and called for verifying it with STL vendors. [W3C discussion](https://www.w3.org/2026/12/01-immersive-web-minutes.html#5634)
 
 ### Format extensions
 
-The proposed baseline uses standard STL triangle geometry. Colors, textures, and material definitions are outside that geometry payload. The discussion raised HTML material definitions as a separate topic. [GitHub issue](https://github.com/immersive-web/model-element/issues/189) · [W3C discussion](https://www.w3.org/2026/12/01-immersive-web-minutes.html#5634)
+The baseline uses standard STL triangle geometry. Colors, textures, and material definitions are outside that geometry payload. The discussion raised HTML material definitions as a separate topic. [GitHub issue](https://github.com/immersive-web/model-element/issues/189) · [W3C discussion](https://www.w3.org/2026/12/01-immersive-web-minutes.html#5634)
 
 ## Format selection and fallback
 
