@@ -621,6 +621,7 @@ any direct action on the behavior of the element.
 In this mode, input events in a horizontal direction result in a rotation of the model about
 the Y axis, and events in a vertical direction result in a rotation about the horizontal axis.
 This is reflected in the model's {{HTMLModelElement/entityTransform}} value.
+These rotations MUST use the CSS axis directions defined for [=element space=].
 
 In this mode, the {{HTMLModelElement/entityTransform}} value is read-only.
 
@@ -673,8 +674,10 @@ Each <{model}> element has a <dfn noexport>stored environment map rotation</dfn>
 initially a {{DOMMatrixReadOnly}} representing the identity matrix with
 {{DOMMatrixReadOnly/is2D}} set to false.
 
-The matrix rotates environment directions from the map's unrotated orientation
-into [=element space=], using that space's right-handed, Y-up axes. It supports
+An unrotated equirectangular map MUST map the top of the image to the negative Y
+direction in [=element space=], and the bottom to the positive Y direction.
+The matrix rotates environment directions from this unrotated orientation
+into [=element space=], using that space's CSS axis directions. It supports
 rotation around any axis and is independent of {{HTMLModelElement/entityTransform}}.
 For a direction from a model surface toward the environment in [=element space=],
 the corresponding lookup direction in the unrotated map MUST be obtained by
@@ -831,14 +834,15 @@ The model APIs distinguish the following coordinate spaces:
 
 : <dfn>model space</dfn>
 :: The resource's coordinate space before {{HTMLModelElement/entityTransform}} is applied,
-    normalized to a right-handed, Y-up coordinate system. One unit of length in this space
+    normalized to a left-handed, Y-down coordinate system with the same axis directions
+    as [=element space=]. One unit of length in this space
     represents one meter of the asset's geometry. Normalization preserves the resource's
     origin; fitting does not modify this coordinate space.
 
 : <dfn>element space</dfn>
 :: The coordinate space of the model element's [=content box=],
     as defined in [[CSS-BOX-3]]. Its origin is the center of
-    the viewport plane, with positive X pointing right, positive Y pointing up, and positive
+    the viewport plane, with positive X pointing right, positive Y pointing down, and positive
     Z pointing toward the viewer. One unit of length in this space is one
     <dfn>CSS-derived meter</dfn>, equal to 100 CSS centimeters. The fixed ratios between
     [=absolute length|absolute length units=] in [[CSS-VALUES-4]],
@@ -852,7 +856,18 @@ The model APIs distinguish the following coordinate spaces:
     zoom, display characteristics, and the user agent's presentation policy. The model APIs
     do not expose this mapping or guarantee a model's physical size on the device.
 
-The user agent MUST convert the resource's geometry and internal transform translations
+The axis directions follow the
+[[CSS-TRANSFORMS-1#transform-rendering|CSS Transforms rendering model]] and its
+[[CSS-TRANSFORMS-2#transform-rendering|three-dimensional extension]]. Rotations in
+{{HTMLModelElement/entityTransform}} and {{HTMLModelElement/environmentMapRotation}}
+MUST use the same matrix conventions as the CSS transform functions in
+[[CSS-TRANSFORMS-2]].
+
+Note: A positive Y translation moves the model down. A positive rotation about
+  the Z axis is clockwise when viewed from the positive Z side toward the origin,
+  as for CSS 'transform'.
+
+The user agent MUST convert the resource's geometry and internal transforms
 to [=model space=] using the length units and axis conventions declared by the resource
 format, including any defaults specified by that format. If the format neither declares
 nor specifies default length units, one resource length unit MUST be treated as one meter.
@@ -860,6 +875,14 @@ nor specifies default length units, one resource length unit MUST be treated as 
 ISSUE: The one-meter fallback for formats that neither declare length units nor specify
   default length units needs further discussion. Is one meter an appropriate default,
   or should a different fallback be used? See [GitHub issue #155](https://github.com/immersive-web/model-element/issues/155).
+
+The conversion MUST preserve the resource's origin, animation, and surface
+orientation, including its normals and front-facing surfaces. For a resource
+using right-handed, Y-up axes with the same X and Z directions as [=model space=],
+let `F = diag(1, -1, 1, 1)`. After converting lengths to meters, each point
+`(x, y, z)` MUST become `(x, -y, z)`, and each internal transform `M` MUST become
+`F × M × F`. The change of handedness MUST be accounted for when determining
+front-facing surfaces.
 
 {{HTMLModelElement/boundingBoxCenter}} and {{HTMLModelElement/boundingBoxExtents}} MUST
 report their X, Y, and Z components in meters in [=model space=]; the homogeneous W
@@ -871,6 +894,11 @@ mapping to [=physical presentation space=].
 translation components are expressed in [=CSS-derived meters=], while scale factors and
 rotation coefficients are dimensionless. This mapping precedes CSS transforms on the
 element and the mapping to [=physical presentation space=].
+
+When applying CSS transforms, the user agent MUST convert element-space lengths
+from [=CSS-derived meters=] to CSS pixels and align the element-space origin with
+the content-box center in the CSS coordinate system. The reference box and
+transform origin for CSS transforms are determined by [[CSS-TRANSFORMS-1]].
 
 Point transformation uses the [=transform a point with a matrix=]
 algorithm in [[GEOMETRY-1]]. This specification defines the coordinate spaces and
@@ -910,12 +938,12 @@ A model-space bounding-box width of 2 represents a two-meter-wide asset, indepen
 of fitting or zoom. A 300 CSS-pixel-wide viewport is
 `300 × 0.0254 / 96 = 0.079375` CSS-derived meters wide. If width limits the
 fit, the uniform scale is `0.079375 / 2 = 0.0396875`.
-To move an already fitted model one CSS pixel to the right in element space,
+To move an already fitted model one CSS pixel down in element space,
 apply the translation after the existing model-to-element mapping:
 
 ```js
 const cssPixelsToMeters = 0.0254 / 96;
-const translation = new DOMMatrix().translate(cssPixelsToMeters, 0, 0);
+const translation = new DOMMatrix().translate(0, cssPixelsToMeters, 0);
 model.entityTransform = translation.multiply(model.entityTransform);
 ```
 
@@ -975,9 +1003,9 @@ updates MUST use the stored bounds of the loaded resource; they MUST NOT repeat 
 <div class="algorithm" data-algorithm="model-fit">
 
 The <dfn noexport>model fit algorithm</dfn> takes a |rotation| argument and consists of the
-following steps.
+following steps. The |rotation| uses the CSS axis directions of [=element space=].
 
-  1. Let |bounds| be the resource's stored bounds, previously calculated using the
+  1. Let |bounds| be the resource's stored bounds in [=model space=], calculated using the
     [=bounding box calculation algorithm=].
   1. Let |extents| be the extents of |bounds|.
   1. Let |center| be the center of |bounds|.
@@ -1000,6 +1028,10 @@ following steps.
 Note: For initial fitting with an identity rotation, the translation in element space is
 (-|scale| × |center|.x, -|scale| × |center|.y, -|scale| × (|center|.z + |extents|.z / 2)). Scaling a model around its own origin
 without compensating for its scaled center would not center an off-origin asset.
+
+Note: A Y-up resource extending from Y = 0 to Y = 2 meters has a normalized
+  model-space center Y of −1 meter and a Y extent of 2 meters. Its initial fitting
+  translation in Y is therefore +|scale|, keeping the model centered and upright.
 
 </div>
 
@@ -1051,7 +1083,7 @@ mode and for automatic fitting while that mode is active.
 
 The <dfn>orbit fit algorithm</dfn> consists of the following steps.
 
-  1. Let |bounds| be the resource's stored bounds, previously calculated using the
+  1. Let |bounds| be the resource's stored bounds in [=model space=], calculated using the
     [=bounding box calculation algorithm=].
   1. Let |extents| be the extents of |bounds|.
   1. Let |center| be the center of |bounds|.
