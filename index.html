@@ -8,7 +8,7 @@
   <meta content="Bikeshed version e0b165ae4, updated Mon Nov 2 15:16:49 2026 -0800" name="generator">
   <link href="https://immersive-web.github.io/model-element/" rel="canonical">
   <link href="https://www.w3.org/2008/site/images/favicon.ico" rel="icon">
-  <meta content="8ee52986f05e95f465552d61a0fbf2e1ba175981" name="revision">
+  <meta content="0e87d0bb6f4a8a323b311e491aa542a530e25fdc" name="revision">
   <meta content="dark light" name="color-scheme">
   <link href="https://www.w3.org/StyleSheets/TR/2021/dark.css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css">
 <style>/* Boilerplate: style-autolinks */
@@ -781,7 +781,7 @@ var[data-var-color="6"] { --var-vg: #FFBCF2; }
 </p>
    <h1 class="no-ref p-name" id="title">The &lt;model> element</h1>
    <p id="w3c-state"><a href="https://www.w3.org/standards/types/#CG-DRAFT">Draft Community Group Report</a>,
-    <time class="dt-updated" datetime="2026-12-05">5 December 2026</time></p>
+    <time class="dt-updated" datetime="2026-12-08">8 December 2026</time></p>
    <details open>
     <summary>More details about this document</summary>
     <div data-fill-with="spec-metadata">
@@ -1460,7 +1460,8 @@ any direct action on the behavior of the element.</p>
    <h3 class="heading settled" data-level="6.2" id="stage-mode-orbit"><span class="secno">6.2. </span><span class="content">orbit</span><a class="self-link" href="#stage-mode-orbit"></a></h3>
    <p>In this mode, input events in a horizontal direction result in a rotation of the model about
 the Y axis, and events in a vertical direction result in a rotation about the horizontal axis.
-This is reflected in the model’s <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform">entityTransform</a></code> value.</p>
+This is reflected in the model’s <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform">entityTransform</a></code> value.
+These rotations MUST use the CSS axis directions defined for <a data-link-type="dfn" href="#element-space" id="ref-for-element-space">element space</a>.</p>
    <p>In this mode, the <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform①">entityTransform</a></code> value is read-only.</p>
    <p>Setting the mode to orbit results in a change of the position and scale to the
 <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="orbit-fit">orbit fit</dfn> mode.</p>
@@ -1500,10 +1501,12 @@ by the user agent. It is exposed only as an IDL attribute.</p>
    <p>Each <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model③③">model</a></code> element has a <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="stored-environment-map-rotation">stored environment map rotation</dfn>,
 initially a <code class="idl"><a data-link-type="idl" href="https://drafts.csswg.org/geometry-1/#dommatrixreadonly" id="ref-for-dommatrixreadonly②">DOMMatrixReadOnly</a></code> representing the identity matrix with
 <code class="idl"><a data-link-type="idl" href="https://drafts.csswg.org/geometry-1/#dom-dommatrixreadonly-is2d" id="ref-for-dom-dommatrixreadonly-is2d">is2D</a></code> set to false.</p>
-   <p>The matrix rotates environment directions from the map’s unrotated orientation
-into <a data-link-type="dfn" href="#element-space" id="ref-for-element-space">element space</a>, using that space’s right-handed, Y-up axes. It supports
+   <p>An unrotated equirectangular map MUST map the top of the image to the negative Y
+direction in <a data-link-type="dfn" href="#element-space" id="ref-for-element-space①">element space</a>, and the bottom to the positive Y direction.
+The matrix rotates environment directions from this unrotated orientation
+into <a data-link-type="dfn" href="#element-space" id="ref-for-element-space②">element space</a>, using that space’s CSS axis directions. It supports
 rotation around any axis and is independent of <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform②">entityTransform</a></code>.
-For a direction from a model surface toward the environment in <a data-link-type="dfn" href="#element-space" id="ref-for-element-space①">element space</a>,
+For a direction from a model surface toward the environment in <a data-link-type="dfn" href="#element-space" id="ref-for-element-space③">element space</a>,
 the corresponding lookup direction in the unrotated map MUST be obtained by
 applying the inverse of the <a data-link-type="dfn" href="#stored-environment-map-rotation" id="ref-for-stored-environment-map-rotation">stored environment map rotation</a>. Direction
 vectors are represented as points with W set to zero and transformed using
@@ -1649,14 +1652,15 @@ is stored.</p>
     <dt data-md><dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="model-space">model space</dfn>
     <dd data-md>
      <p>The resource’s coordinate space before <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform⑨">entityTransform</a></code> is applied,
-normalized to a right-handed, Y-up coordinate system. One unit of length in this space
+normalized to a left-handed, Y-down coordinate system with the same axis directions
+as <a data-link-type="dfn" href="#element-space" id="ref-for-element-space④">element space</a>. One unit of length in this space
 represents one meter of the asset’s geometry. Normalization preserves the resource’s
 origin; fitting does not modify this coordinate space.</p>
     <dt data-md><dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="element-space">element space</dfn>
     <dd data-md>
      <p>The coordinate space of the model element’s <a data-link-type="dfn" href="https://drafts.csswg.org/css-box-3/#content-box" id="ref-for-content-box">content box</a>,
 as defined in <a data-link-type="biblio" href="#biblio-css-box-3" title="CSS Box Model Module Level 3">[CSS-BOX-3]</a>. Its origin is the center of
-the viewport plane, with positive X pointing right, positive Y pointing up, and positive
+the viewport plane, with positive X pointing right, positive Y pointing down, and positive
 Z pointing toward the viewer. One unit of length in this space is one
 <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="css-derived-meter">CSS-derived meter</dfn>, equal to 100 CSS centimeters. The fixed ratios between
 <a data-link-type="dfn" href="https://drafts.csswg.org/css-values-4/#absolute-length" id="ref-for-absolute-length">absolute length units</a> in <a data-link-type="biblio" href="#biblio-css-values-4" title="CSS Values and Units Module Level 4">[CSS-VALUES-4]</a>,
@@ -1666,31 +1670,51 @@ the term "CSS-derived meter"; CSS does not define an <code>m</code> unit.</p>
     <dt data-md><dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="physical-presentation-space">physical presentation space</dfn>
     <dd data-md>
      <p>The device-dependent space in which the user agent presents the page, including any
-spatial or stereoscopic presentation. Its mapping from <a data-link-type="dfn" href="#element-space" id="ref-for-element-space②">element space</a> may depend on
+spatial or stereoscopic presentation. Its mapping from <a data-link-type="dfn" href="#element-space" id="ref-for-element-space⑤">element space</a> may depend on
 zoom, display characteristics, and the user agent’s presentation policy. The model APIs
 do not expose this mapping or guarantee a model’s physical size on the device.</p>
    </dl>
-   <p>The user agent MUST convert the resource’s geometry and internal transform translations
+   <p>The axis directions follow the
+<a href="https://drafts.csswg.org/css-transforms-1/#transform-rendering">CSS Transforms rendering model</a> and its
+<a href="https://drafts.csswg.org/css-transforms-2/#transform-rendering">three-dimensional extension</a>. Rotations in
+<code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform①⓪">entityTransform</a></code> and <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-environmentmaprotation" id="ref-for-dom-htmlmodelelement-environmentmaprotation③">environmentMapRotation</a></code>
+MUST use the same matrix conventions as the CSS transform functions in
+<a data-link-type="biblio" href="#biblio-css-transforms-2" title="CSS Transforms Module Level 2">[CSS-TRANSFORMS-2]</a>.</p>
+   <p class="note" role="note"><span class="marker">Note:</span> A positive Y translation moves the model down. A positive rotation about
+  the Z axis is clockwise when viewed from the positive Z side toward the origin,
+  as for CSS <a class="css property" data-link-type="property" href="https://drafts.csswg.org/css-transforms-1/#propdef-transform" id="ref-for-propdef-transform">transform</a>.</p>
+   <p>The user agent MUST convert the resource’s geometry and internal transforms
 to <a data-link-type="dfn" href="#model-space" id="ref-for-model-space">model space</a> using the length units and axis conventions declared by the resource
 format, including any defaults specified by that format. If the format neither declares
 nor specifies default length units, one resource length unit MUST be treated as one meter.</p>
    <p class="issue" id="issue-a3b5523a"><a class="self-link" href="#issue-a3b5523a"></a> The one-meter fallback for formats that neither declare length units nor specify
   default length units needs further discussion. Is one meter an appropriate default,
   or should a different fallback be used? See <a href="https://github.com/immersive-web/model-element/issues/155">GitHub issue #155</a>.</p>
+   <p>The conversion MUST preserve the resource’s origin, animation, and surface
+orientation, including its normals and front-facing surfaces. For a resource
+using right-handed, Y-up axes with the same X and Z directions as <a data-link-type="dfn" href="#model-space" id="ref-for-model-space①">model space</a>,
+let <code>F = diag(1, -1, 1, 1)</code>. After converting lengths to meters, each point
+<code>(x, y, z)</code> MUST become <code>(x, -y, z)</code>, and each internal transform <code>M</code> MUST become
+<code>F × M × F</code>. The change of handedness MUST be accounted for when determining
+front-facing surfaces.</p>
    <p><code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-boundingboxcenter" id="ref-for-dom-htmlmodelelement-boundingboxcenter①">boundingBoxCenter</a></code> and <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-boundingboxextents" id="ref-for-dom-htmlmodelelement-boundingboxextents①">boundingBoxExtents</a></code> MUST
-report their X, Y, and Z components in meters in <a data-link-type="dfn" href="#model-space" id="ref-for-model-space①">model space</a>; the homogeneous W
+report their X, Y, and Z components in meters in <a data-link-type="dfn" href="#model-space" id="ref-for-model-space②">model space</a>; the homogeneous W
 component is dimensionless. These values MUST NOT include automatic
-fitting, <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform①⓪">entityTransform</a></code>, CSS transforms on the element, or the
+fitting, <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform①①">entityTransform</a></code>, CSS transforms on the element, or the
 mapping to <a data-link-type="dfn" href="#physical-presentation-space" id="ref-for-physical-presentation-space">physical presentation space</a>.</p>
-   <p><code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform①①">entityTransform</a></code> MUST map <a data-link-type="dfn" href="#model-space" id="ref-for-model-space②">model space</a> to <a data-link-type="dfn" href="#element-space" id="ref-for-element-space③">element space</a>. Its
+   <p><code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform①②">entityTransform</a></code> MUST map <a data-link-type="dfn" href="#model-space" id="ref-for-model-space③">model space</a> to <a data-link-type="dfn" href="#element-space" id="ref-for-element-space⑥">element space</a>. Its
 translation components are expressed in <a data-link-type="dfn" href="#css-derived-meter" id="ref-for-css-derived-meter">CSS-derived meters</a>, while scale factors and
 rotation coefficients are dimensionless. This mapping precedes CSS transforms on the
 element and the mapping to <a data-link-type="dfn" href="#physical-presentation-space" id="ref-for-physical-presentation-space①">physical presentation space</a>.</p>
+   <p>When applying CSS transforms, the user agent MUST convert element-space lengths
+from <a data-link-type="dfn" href="#css-derived-meter" id="ref-for-css-derived-meter①">CSS-derived meters</a> to CSS pixels and align the element-space origin with
+the content-box center in the CSS coordinate system. The reference box and
+transform origin for CSS transforms are determined by <a data-link-type="biblio" href="#biblio-css-transforms-1" title="CSS Transforms Module Level 1">[CSS-TRANSFORMS-1]</a>.</p>
    <p>Point transformation uses the <a data-link-type="dfn" href="https://drafts.csswg.org/geometry-1/#transform-a-point-with-a-matrix" id="ref-for-transform-a-point-with-a-matrix①">transform a point with a matrix</a>
 algorithm in <a data-link-type="biblio" href="#biblio-geometry-1" title="Geometry Interfaces Module Level 1">[GEOMETRY-1]</a>. This specification defines the coordinate spaces and
 length units used by the model APIs.</p>
    <p>For fitting, the user agent MUST convert the content box’s width and height from CSS
-pixels to <a data-link-type="dfn" href="#css-derived-meter" id="ref-for-css-derived-meter①">CSS-derived meters</a> by multiplying each dimension by <code>0.0254 / 96</code>.
+pixels to <a data-link-type="dfn" href="#css-derived-meter" id="ref-for-css-derived-meter②">CSS-derived meters</a> by multiplying each dimension by <code>0.0254 / 96</code>.
 Device pixels MUST NOT be used for this calculation.</p>
    <p>Browser zoom in this section refers to <a data-link-type="dfn" href="https://drafts.csswg.org/cssom-view-1/#page-zoom" id="ref-for-page-zoom">page zoom</a> and visual
 viewport scaling, as distinguished in the <a href="https://drafts.csswg.org/cssom-view-1/#zooming">Zooming section</a> of <a data-link-type="biblio" href="#biblio-cssom-view-1" title="CSSOM View Module">[CSSOM-VIEW-1]</a>.
@@ -1705,7 +1729,7 @@ at the current page zoom, with a visual viewport scale factor of 1.0, divided by
 of a device pixel. Page zoom can therefore change <code class="idl"><a data-link-type="idl" href="https://drafts.csswg.org/cssom-view-1/#dom-window-devicepixelratio" id="ref-for-dom-window-devicepixelratio①">devicePixelRatio</a></code>; visual
 viewport scaling is excluded from that calculation. Changes to
 <code class="idl"><a data-link-type="idl" href="https://drafts.csswg.org/cssom-view-1/#dom-window-devicepixelratio" id="ref-for-dom-window-devicepixelratio②">devicePixelRatio</a></code> or rasterization resolution MUST NOT change the API units,
-model-space bounds, or the conversion from CSS pixels to <a data-link-type="dfn" href="#element-space" id="ref-for-element-space④">element space</a>.</p>
+model-space bounds, or the conversion from CSS pixels to <a data-link-type="dfn" href="#element-space" id="ref-for-element-space⑦">element space</a>.</p>
    <p class="note" role="note"><span class="marker">Note:</span> <span id="issue-155"></span>These distinctions address the default length-unit question raised in <a href="https://github.com/immersive-web/model-element/issues/155">GitHub issue #155</a>.
 A meter of asset geometry and a CSS-derived meter of element space are not guarantees
 of one physical meter in the device’s presentation. The absolute-unit anchoring rules
@@ -1720,10 +1744,10 @@ element-space translations by <code class="idl"><a data-link-type="idl" href="ht
 of fitting or zoom. A 300 CSS-pixel-wide viewport is
 <code>300 × 0.0254 / 96 = 0.079375</code> CSS-derived meters wide. If width limits the
 fit, the uniform scale is <code>0.079375 / 2 = 0.0396875</code>.
-To move an already fitted model one CSS pixel to the right in element space,
+To move an already fitted model one CSS pixel down in element space,
 apply the translation after the existing model-to-element mapping:</p>
 <pre class="highlight language-js"><c- a>const</c-> cssPixelsToMeters <c- o>=</c-> <c- mf>0.0254</c-> <c- o>/</c-> <c- mf>96</c-><c- p>;</c->
-<c- a>const</c-> translation <c- o>=</c-> <c- ow>new</c-> DOMMatrix<c- p>().</c->translate<c- p>(</c->cssPixelsToMeters<c- p>,</c-> <c- mf>0</c-><c- p>,</c-> <c- mf>0</c-><c- p>);</c->
+<c- a>const</c-> translation <c- o>=</c-> <c- ow>new</c-> DOMMatrix<c- p>().</c->translate<c- p>(</c-><c- mf>0</c-><c- p>,</c-> cssPixelsToMeters<c- p>,</c-> <c- mf>0</c-><c- p>);</c->
 model<c- p>.</c->entityTransform <c- o>=</c-> translation<c- p>.</c->multiply<c- p>(</c->model<c- p>.</c->entityTransform<c- p>);</c->
 </pre>
     <p>Pre-multiplying by the translation makes it element-relative rather than scaling
@@ -1740,7 +1764,7 @@ in <code>none</code> mode, or the <a data-link-type="dfn" href="#orbit-fit-algor
     <p>The <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="bounding-box-calculation-algorithm">bounding box calculation algorithm</dfn> consists of the following steps.</p>
     <ol>
      <li data-md>
-      <p>With the model scene loaded and normalized to <a data-link-type="dfn" href="#model-space" id="ref-for-model-space③">model space</a>, set the animation to
+      <p>With the model scene loaded and normalized to <a data-link-type="dfn" href="#model-space" id="ref-for-model-space④">model space</a>, set the animation to
 the first frame if present.</p>
      <li data-md>
       <p>let <var>max</var> be a <a data-link-type="dfn" href="https://webidl.spec.whatwg.org/#new" id="ref-for-new">new</a> <code class="idl"><a data-link-type="idl" href="https://drafts.csswg.org/geometry-1/#dompoint" id="ref-for-dompoint">DOMPoint</a></code> with values of <code>-Infinity</code>.</p>
@@ -1778,22 +1802,22 @@ subtracted from <var>max</var>.</p>
     </ol>
    </div>
    <p>The fitting algorithms MUST use the width and height of the element’s laid-out
-<a data-link-type="dfn" href="https://drafts.csswg.org/css-box-3/#content-box" id="ref-for-content-box①">content box</a>, converted to <a data-link-type="dfn" href="#css-derived-meter" id="ref-for-css-derived-meter②">CSS-derived meters</a> in <a data-link-type="dfn" href="#element-space" id="ref-for-element-space⑤">element space</a>.
+<a data-link-type="dfn" href="https://drafts.csswg.org/css-box-3/#content-box" id="ref-for-content-box①">content box</a>, converted to <a data-link-type="dfn" href="#css-derived-meter" id="ref-for-css-derived-meter③">CSS-derived meters</a> in <a data-link-type="dfn" href="#element-space" id="ref-for-element-space⑧">element space</a>.
 These dimensions result from CSS layout, using the
 <a data-link-type="dfn" href="https://drafts.csswg.org/css-cascade-5/#used-value" id="ref-for-used-value">used values</a> defined in <a data-link-type="biblio" href="#biblio-css-cascade-5" title="CSS Cascading and Inheritance Level 5">[CSS-CASCADE-5]</a> and
 the <a data-link-type="dfn" href="https://drafts.csswg.org/css-sizing-3/#sizing-property" id="ref-for-sizing-property">sizing properties</a> defined in <a data-link-type="biblio" href="#biblio-css-sizing-3" title="CSS Box Sizing Module Level 3">[CSS-SIZING-3]</a>. They are not
 the numerical values of the <code><a data-link-type="element-sub" href="#element-attrdef-model-width" id="ref-for-element-attrdef-model-width②">width</a></code> and <code><a data-link-type="element-sub" href="#element-attrdef-model-height" id="ref-for-element-attrdef-model-height②">height</a></code> attributes. CSS sizing
 and layout constraints can cause them to differ from the desired dimensions given by
 those attributes. The bounds remain in
-<a data-link-type="dfn" href="#model-space" id="ref-for-model-space④">model space</a>, before <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform①②">entityTransform</a></code> is applied. Subsequent fitting
+<a data-link-type="dfn" href="#model-space" id="ref-for-model-space⑤">model space</a>, before <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform①③">entityTransform</a></code> is applied. Subsequent fitting
 updates MUST use the stored bounds of the loaded resource; they MUST NOT repeat the
 <a data-link-type="dfn" href="#bounding-box-calculation-algorithm" id="ref-for-bounding-box-calculation-algorithm①">bounding box calculation algorithm</a> or restart or seek the animation.</p>
    <div class="algorithm" data-algorithm="model-fit">
     <p>The <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="model-fit-algorithm">model fit algorithm</dfn> takes a <var>rotation</var> argument and consists of the
-following steps.</p>
+following steps. The <var>rotation</var> uses the CSS axis directions of <a data-link-type="dfn" href="#element-space" id="ref-for-element-space⑨">element space</a>.</p>
     <ol>
      <li data-md>
-      <p>Let <var>bounds</var> be the resource’s stored bounds, previously calculated using the
+      <p>Let <var>bounds</var> be the resource’s stored bounds in <a data-link-type="dfn" href="#model-space" id="ref-for-model-space⑥">model space</a>, calculated using the
 <a data-link-type="dfn" href="#bounding-box-calculation-algorithm" id="ref-for-bounding-box-calculation-algorithm②">bounding box calculation algorithm</a>.</p>
      <li data-md>
       <p>Let <var>extents</var> be the extents of <var>bounds</var>.</p>
@@ -1801,7 +1825,7 @@ following steps.</p>
       <p>Let <var>center</var> be the center of <var>bounds</var>.</p>
      <li data-md>
       <p>Let <var>width</var> and <var>height</var> be the laid-out content-box dimensions in CSS pixels, each
-multiplied by <code>0.0254 / 96</code> to obtain <a data-link-type="dfn" href="#css-derived-meter" id="ref-for-css-derived-meter③">CSS-derived meters</a> in <a data-link-type="dfn" href="#element-space" id="ref-for-element-space⑥">element space</a>.</p>
+multiplied by <code>0.0254 / 96</code> to obtain <a data-link-type="dfn" href="#css-derived-meter" id="ref-for-css-derived-meter④">CSS-derived meters</a> in <a data-link-type="dfn" href="#element-space" id="ref-for-element-space①⓪">element space</a>.</p>
      <li data-md>
       <p>Let <var>xScale</var> be <var>width</var> divided by <var>extents</var>.x, or positive infinity if <var>extents</var>.x is zero.</p>
      <li data-md>
@@ -1825,16 +1849,19 @@ the scaled bounding box lies on the viewport plane and the rest lies behind it.<
     <p class="note" role="note"><span class="marker">Note:</span> For initial fitting with an identity rotation, the translation in element space is
 (-<var>scale</var> × <var>center</var>.x, -<var>scale</var> × <var>center</var>.y, -<var>scale</var> × (<var>center</var>.z + <var>extents</var>.z / 2)). Scaling a model around its own origin
 without compensating for its scaled center would not center an off-origin asset.</p>
+    <p class="note" role="note"><span class="marker">Note:</span> A Y-up resource extending from Y = 0 to Y = 2 meters has a normalized
+  model-space center Y of −1 meter and a Y extent of 2 meters. Its initial fitting
+  translation in Y is therefore +<var>scale</var>, keeping the model centered and upright.</p>
    </div>
    <h4 class="heading settled" data-level="8.2.4" id="automatic-fitting"><span class="secno">8.2.4. </span><span class="content">Automatic fitting after resize</span><a class="self-link" href="#automatic-fitting"></a></h4>
    <p>Each model element has an <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="automatic-fitting-enabled">automatic fitting enabled</dfn> flag, initially true.
 Beginning to load a new model resource MUST set this flag to true.</p>
-   <p>The <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform①③">entityTransform</a></code> setter disables <a data-link-type="dfn" href="#automatic-fitting-enabled" id="ref-for-automatic-fitting-enabled③">automatic fitting enabled</a>
+   <p>The <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform①④">entityTransform</a></code> setter disables <a data-link-type="dfn" href="#automatic-fitting-enabled" id="ref-for-automatic-fitting-enabled③">automatic fitting enabled</a>
 only after a successful script assignment. An internal update made by a fitting
 algorithm MUST NOT disable automatic fitting.</p>
    <p>Entering <code>orbit</code> mode MUST set <a data-link-type="dfn" href="#automatic-fitting-enabled" id="ref-for-automatic-fitting-enabled④">automatic fitting enabled</a> to true and apply the
 <a data-link-type="dfn" href="#orbit-fit-algorithm" id="ref-for-orbit-fit-algorithm①">orbit fit algorithm</a>. Returning from <code>orbit</code> to <code>none</code> MUST preserve the current
-<code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform①④">entityTransform</a></code> and leave automatic fitting enabled; changing modes
+<code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform①⑤">entityTransform</a></code> and leave automatic fitting enabled; changing modes
 back to <code>none</code> does not itself refit the model.</p>
    <div class="algorithm" data-algorithm="automatic-fitting-after-resize">
     <p>When either dimension of the loaded model element’s content box changes after layout,
@@ -1842,7 +1869,7 @@ the user agent MUST perform the following steps:</p>
     <ol>
      <li data-md>
       <p>If <a data-link-type="dfn" href="#automatic-fitting-enabled" id="ref-for-automatic-fitting-enabled⑤">automatic fitting enabled</a> is false, preserve
-<code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform①⑤">entityTransform</a></code> and return.</p>
+<code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform①⑥">entityTransform</a></code> and return.</p>
      <li data-md>
       <p>If the element is in <code>orbit</code> mode, apply the <a data-link-type="dfn" href="#orbit-fit-algorithm" id="ref-for-orbit-fit-algorithm②">orbit fit algorithm</a>, preserving the
 current rotation.</p>
@@ -1855,7 +1882,7 @@ argument.</p>
 to the laid-out content-box dimensions, whether caused by <code><a data-link-type="element-sub" href="#element-attrdef-model-width" id="ref-for-element-attrdef-model-width③">width</a></code> or
 <code><a data-link-type="element-sub" href="#element-attrdef-model-height" id="ref-for-element-attrdef-model-height③">height</a></code> attributes, CSS sizing, or another layout change. Changing an attribute
 without changing those dimensions does not itself trigger a refit.</p>
-   <p class="note" role="note"><span class="marker">Note:</span> Given that the <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform①⑥">entityTransform</a></code> is determinative of the model’s fit
+   <p class="note" role="note"><span class="marker">Note:</span> Given that the <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform①⑦">entityTransform</a></code> is determinative of the model’s fit
 on the page, resetting to the initial pose can be achieved by storing this initial value
 and re-applying it at any point in the future. In <code>none</code> mode, re-applying that value
 through script also disables automatic fitting until <code>orbit</code> mode is entered or a
@@ -1867,7 +1894,7 @@ mode and for automatic fitting while that mode is active.</p>
     <p>The <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="orbit-fit-algorithm">orbit fit algorithm</dfn> consists of the following steps.</p>
     <ol>
      <li data-md>
-      <p>Let <var>bounds</var> be the resource’s stored bounds, previously calculated using the
+      <p>Let <var>bounds</var> be the resource’s stored bounds in <a data-link-type="dfn" href="#model-space" id="ref-for-model-space⑦">model space</a>, calculated using the
 <a data-link-type="dfn" href="#bounding-box-calculation-algorithm" id="ref-for-bounding-box-calculation-algorithm③">bounding box calculation algorithm</a>.</p>
      <li data-md>
       <p>Let <var>extents</var> be the extents of <var>bounds</var>.</p>
@@ -1879,7 +1906,7 @@ sqrt(<var>extents</var>.x² + <var>extents</var>.y² + <var>extents</var>.z²). 
 centered on <var>center</var> that encloses the bounding box.</p>
      <li data-md>
       <p>Let <var>width</var> and <var>height</var> be the laid-out content-box dimensions in CSS pixels, each
-multiplied by <code>0.0254 / 96</code> to obtain <a data-link-type="dfn" href="#css-derived-meter" id="ref-for-css-derived-meter④">CSS-derived meters</a> in <a data-link-type="dfn" href="#element-space" id="ref-for-element-space⑦">element space</a>.</p>
+multiplied by <code>0.0254 / 96</code> to obtain <a data-link-type="dfn" href="#css-derived-meter" id="ref-for-css-derived-meter⑤">CSS-derived meters</a> in <a data-link-type="dfn" href="#element-space" id="ref-for-element-space①①">element space</a>.</p>
      <li data-md>
       <p>Let <var>scale</var> be the minimum of <var>width</var> and <var>height</var>, divided by <var>diameter</var>. If <var>diameter</var>
 is zero, set <var>scale</var> to 1. If either viewport dimension is zero, set <var>scale</var> to 0.</p>
@@ -1931,7 +1958,7 @@ for <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipa
    </div>
    <p>The user agent MUST use <a data-link-type="dfn" href="#determine-model-natural-dimensions" id="ref-for-determine-model-natural-dimensions">determine model natural dimensions</a> when sizing the
 replaced element. Model geometry, model-space bounds, and
-<code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform①⑦">entityTransform</a></code> MUST NOT supply natural CSS dimensions.</p>
+<code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform①⑧">entityTransform</a></code> MUST NOT supply natural CSS dimensions.</p>
    <p>Whether a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④⓪">model</a></code> element is <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/media.html#expose-a-user-interface-to-the-user" id="ref-for-expose-a-user-interface-to-the-user">exposing a user interface</a> is not expected to affect the size
 of the rendering; controls are expected to be overlaid above the page content without
 causing any layout changes, and may disappear when the user does not need them.</p>
@@ -1972,7 +1999,7 @@ its current pose.</p>
 expected to be rendered at the largest size that maintains its aspect ratio
 without being taller or wider than the <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④③">model</a></code> element itself, and is expected
 to be centered in the <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④④">model</a></code> element. The poster MUST NOT affect the model’s
-bounding box or <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform①⑧">entityTransform</a></code>.</p>
+bounding box or <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform①⑨">entityTransform</a></code>.</p>
    <p class="note" role="note"><span class="marker">Note:</span> The poster is a loading preview, whereas fallback content is an alternative
   when the model cannot be displayed. A poster failure does not constitute a model
   failure. Posters are ordinary images; the secure-context restriction on 3D model
@@ -2502,6 +2529,11 @@ only the load that initiated the request.</p>
        <li><span class="dfn-paneled" id="a0e35b6d">sizing property</span>
       </ul>
      <li>
+      <a data-link-type="biblio">[CSS-TRANSFORMS-1]</a> defines the following terms:
+      <ul>
+       <li><span class="dfn-paneled" id="e2e08d07">transform</span>
+      </ul>
+     <li>
       <a data-link-type="biblio">[CSS-VALUES-4]</a> defines the following terms:
       <ul>
        <li><span class="dfn-paneled" id="3e3b4747">absolute length</span>
@@ -2710,6 +2742,10 @@ only the load that initiated the request.</p>
    <dd>Tab Atkins Jr.; Elika Etemad; Lea Verou. <a href="https://drafts.csswg.org/css-images-3/"><cite>CSS Images Module Level 3</cite></a>. URL: <a href="https://drafts.csswg.org/css-images-3/">https://drafts.csswg.org/css-images-3/</a>
    <dt id="biblio-css-sizing-3">[CSS-SIZING-3]
    <dd>Tab Atkins Jr.; Elika Etemad. <a href="https://drafts.csswg.org/css-sizing-3/"><cite>CSS Box Sizing Module Level 3</cite></a>. URL: <a href="https://drafts.csswg.org/css-sizing-3/">https://drafts.csswg.org/css-sizing-3/</a>
+   <dt id="biblio-css-transforms-1">[CSS-TRANSFORMS-1]
+   <dd>Simon Fraser; et al. <a href="https://drafts.csswg.org/css-transforms/"><cite>CSS Transforms Module Level 1</cite></a>. URL: <a href="https://drafts.csswg.org/css-transforms/">https://drafts.csswg.org/css-transforms/</a>
+   <dt id="biblio-css-transforms-2">[CSS-TRANSFORMS-2]
+   <dd>Tab Atkins Jr.; et al. <a href="https://drafts.csswg.org/css-transforms-2/"><cite>CSS Transforms Module Level 2</cite></a>. URL: <a href="https://drafts.csswg.org/css-transforms-2/">https://drafts.csswg.org/css-transforms-2/</a>
    <dt id="biblio-css-values-4">[CSS-VALUES-4]
    <dd>Tab Atkins Jr.; Elika Etemad. <a href="https://drafts.csswg.org/css-values-4/"><cite>CSS Values and Units Module Level 4</cite></a>. URL: <a href="https://drafts.csswg.org/css-values-4/">https://drafts.csswg.org/css-values-4/</a>
    <dt id="biblio-cssom-view-1">[CSSOM-VIEW-1]
@@ -3075,7 +3111,7 @@ let dfnPanelData = {
 "cad61a81": {"dfnID":"cad61a81","dfnText":"valid non-empty URL potentially surrounded by spaces","external":true,"refSections":[{"refs":[{"id":"ref-for-valid-non-empty-url-potentially-surrounded-by-spaces"}],"title":"4.7. poster attribute"},{"refs":[{"id":"ref-for-valid-non-empty-url-potentially-surrounded-by-spaces\u2460"}],"title":"4.8. src attribute"},{"refs":[{"id":"ref-for-valid-non-empty-url-potentially-surrounded-by-spaces\u2461"}],"title":"5.1. The source element\u2019s parent is a model element"}],"url":"https://html.spec.whatwg.org/multipage/urls-and-fetching.html#valid-non-empty-url-potentially-surrounded-by-spaces"},
 "cb98f71f": {"dfnID":"cb98f71f","dfnText":"mode","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-request-mode"}],"title":"15.2. CORS"}],"url":"https://fetch.spec.whatwg.org/#concept-request-mode"},
 "configure-a-model-request": {"dfnID":"configure-a-model-request","dfnText":"configure a model request","external":false,"refSections":[{"refs":[{"id":"ref-for-configure-a-model-request"}],"title":"4.7. poster attribute"},{"refs":[{"id":"ref-for-configure-a-model-request\u2460"}],"title":"15.2. CORS"}],"url":"#configure-a-model-request"},
-"css-derived-meter": {"dfnID":"css-derived-meter","dfnText":"CSS-derived meter","external":false,"refSections":[{"refs":[{"id":"ref-for-css-derived-meter"},{"id":"ref-for-css-derived-meter\u2460"}],"title":"8.2.2. Coordinate spaces and length units"},{"refs":[{"id":"ref-for-css-derived-meter\u2461"},{"id":"ref-for-css-derived-meter\u2462"}],"title":"8.2.3. Model bounds and fitting"},{"refs":[{"id":"ref-for-css-derived-meter\u2463"}],"title":"8.2.5. Orbit fit"}],"url":"#css-derived-meter"},
+"css-derived-meter": {"dfnID":"css-derived-meter","dfnText":"CSS-derived meter","external":false,"refSections":[{"refs":[{"id":"ref-for-css-derived-meter"},{"id":"ref-for-css-derived-meter\u2460"},{"id":"ref-for-css-derived-meter\u2461"}],"title":"8.2.2. Coordinate spaces and length units"},{"refs":[{"id":"ref-for-css-derived-meter\u2462"},{"id":"ref-for-css-derived-meter\u2463"}],"title":"8.2.3. Model bounds and fitting"},{"refs":[{"id":"ref-for-css-derived-meter\u2464"}],"title":"8.2.5. Orbit fit"}],"url":"#css-derived-meter"},
 "d13ee613": {"dfnID":"d13ee613","dfnText":"sizes","external":true,"refSections":[{"refs":[{"id":"ref-for-attr-source-sizes"}],"title":"5.1. The source element\u2019s parent is a model element"}],"url":"https://html.spec.whatwg.org/multipage/embedded-content.html#attr-source-sizes"},
 "d1a6c008": {"dfnID":"d1a6c008","dfnText":"attribute change steps","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-element-attributes-change-ext"}],"title":"5.1. The source element\u2019s parent is a model element"}],"url":"https://dom.spec.whatwg.org/#concept-element-attributes-change-ext"},
 "d1aae928": {"dfnID":"d1aae928","dfnText":"boolean attribute","external":true,"refSections":[{"refs":[{"id":"ref-for-boolean-attribute"}],"title":"4.1. autoplay attribute"},{"refs":[{"id":"ref-for-boolean-attribute\u2460"}],"title":"4.6. loop attribute"}],"url":"https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attribute"},
@@ -3094,10 +3130,10 @@ let dfnPanelData = {
 "dom-htmlmodelelement-boundingboxcenter": {"dfnID":"dom-htmlmodelelement-boundingboxcenter","dfnText":"boundingBoxCenter","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlmodelelement-boundingboxcenter"}],"title":"5.1. The source element\u2019s parent is a model element"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-boundingboxcenter\u2460"}],"title":"8.2.2. Coordinate spaces and length units"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-boundingboxcenter\u2461"}],"title":"8.2.3. Model bounds and fitting"}],"url":"#dom-htmlmodelelement-boundingboxcenter"},
 "dom-htmlmodelelement-boundingboxextents": {"dfnID":"dom-htmlmodelelement-boundingboxextents","dfnText":"boundingBoxExtents","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlmodelelement-boundingboxextents"}],"title":"5.1. The source element\u2019s parent is a model element"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-boundingboxextents\u2460"}],"title":"8.2.2. Coordinate spaces and length units"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-boundingboxextents\u2461"}],"title":"8.2.3. Model bounds and fitting"}],"url":"#dom-htmlmodelelement-boundingboxextents"},
 "dom-htmlmodelelement-crossorigin": {"dfnID":"dom-htmlmodelelement-crossorigin","dfnText":"crossOrigin","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlmodelelement-crossorigin"}],"title":"4.4. crossorigin attribute"}],"url":"#dom-htmlmodelelement-crossorigin"},
-"dom-htmlmodelelement-entitytransform": {"dfnID":"dom-htmlmodelelement-entitytransform","dfnText":"entityTransform","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlmodelelement-entitytransform"},{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2460"}],"title":"6.2. orbit"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2461"}],"title":"8.1.1. Environment map rotation"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2462"},{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2463"},{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2464"}],"title":"8.2. Model pose"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2465"},{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2466"},{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2467"}],"title":"8.2.1. Restrictions on script-assigned transforms"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2468"},{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2460\u24ea"},{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2460\u2460"}],"title":"8.2.2. Coordinate spaces and length units"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2460\u2461"}],"title":"8.2.3. Model bounds and fitting"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2460\u2462"},{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2460\u2463"},{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2460\u2464"},{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2460\u2465"}],"title":"8.2.4. Automatic fitting after resize"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2460\u2466"}],"title":"8.3.1. Replaced-element sizing"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2460\u2467"}],"title":"8.3.2. Poster display"}],"url":"#dom-htmlmodelelement-entitytransform"},
+"dom-htmlmodelelement-entitytransform": {"dfnID":"dom-htmlmodelelement-entitytransform","dfnText":"entityTransform","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlmodelelement-entitytransform"},{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2460"}],"title":"6.2. orbit"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2461"}],"title":"8.1.1. Environment map rotation"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2462"},{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2463"},{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2464"}],"title":"8.2. Model pose"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2465"},{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2466"},{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2467"}],"title":"8.2.1. Restrictions on script-assigned transforms"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2468"},{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2460\u24ea"},{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2460\u2460"},{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2460\u2461"}],"title":"8.2.2. Coordinate spaces and length units"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2460\u2462"}],"title":"8.2.3. Model bounds and fitting"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2460\u2463"},{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2460\u2464"},{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2460\u2465"},{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2460\u2466"}],"title":"8.2.4. Automatic fitting after resize"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2460\u2467"}],"title":"8.3.1. Replaced-element sizing"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-entitytransform\u2460\u2468"}],"title":"8.3.2. Poster display"}],"url":"#dom-htmlmodelelement-entitytransform"},
 "dom-htmlmodelelement-environmentmap": {"dfnID":"dom-htmlmodelelement-environmentmap","dfnText":"environmentMap","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlmodelelement-environmentmap"}],"title":"8.1. Environment map"}],"url":"#dom-htmlmodelelement-environmentmap"},
 "dom-htmlmodelelement-environmentmapready": {"dfnID":"dom-htmlmodelelement-environmentmapready","dfnText":"environmentMapReady","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlmodelelement-environmentmapready"}],"title":"8.1.1. Environment map rotation"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-environmentmapready\u2460"}],"title":"9. Events"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-environmentmapready\u2461"}],"title":"15.1. Secure contexts"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-environmentmapready\u2462"}],"title":"15.4.1. Fetch failures"}],"url":"#dom-htmlmodelelement-environmentmapready"},
-"dom-htmlmodelelement-environmentmaprotation": {"dfnID":"dom-htmlmodelelement-environmentmaprotation","dfnText":"environmentMapRotation","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlmodelelement-environmentmaprotation"},{"id":"ref-for-dom-htmlmodelelement-environmentmaprotation\u2460"},{"id":"ref-for-dom-htmlmodelelement-environmentmaprotation\u2461"}],"title":"8.1.1. Environment map rotation"}],"url":"#dom-htmlmodelelement-environmentmaprotation"},
+"dom-htmlmodelelement-environmentmaprotation": {"dfnID":"dom-htmlmodelelement-environmentmaprotation","dfnText":"environmentMapRotation","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlmodelelement-environmentmaprotation"},{"id":"ref-for-dom-htmlmodelelement-environmentmaprotation\u2460"},{"id":"ref-for-dom-htmlmodelelement-environmentmaprotation\u2461"}],"title":"8.1.1. Environment map rotation"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-environmentmaprotation\u2462"}],"title":"8.2.2. Coordinate spaces and length units"}],"url":"#dom-htmlmodelelement-environmentmaprotation"},
 "dom-htmlmodelelement-height": {"dfnID":"dom-htmlmodelelement-height","dfnText":"height","external":false,"refSections":[],"url":"#dom-htmlmodelelement-height"},
 "dom-htmlmodelelement-loop": {"dfnID":"dom-htmlmodelelement-loop","dfnText":"loop","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlmodelelement-loop"}],"title":"4.6. loop attribute"}],"url":"#dom-htmlmodelelement-loop"},
 "dom-htmlmodelelement-poster": {"dfnID":"dom-htmlmodelelement-poster","dfnText":"poster","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlmodelelement-poster"}],"title":"4.7. poster attribute"}],"url":"#dom-htmlmodelelement-poster"},
@@ -3106,6 +3142,7 @@ let dfnPanelData = {
 "dom-htmlmodelelement-stagemode": {"dfnID":"dom-htmlmodelelement-stagemode","dfnText":"stageMode","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlmodelelement-stagemode"}],"title":"4.2. stagemode attribute"}],"url":"#dom-htmlmodelelement-stagemode"},
 "dom-htmlmodelelement-width": {"dfnID":"dom-htmlmodelelement-width","dfnText":"width","external":false,"refSections":[],"url":"#dom-htmlmodelelement-width"},
 "e10e7eb7": {"dfnID":"e10e7eb7","dfnText":"DOM manipulation task source","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-manipulation-task-source"}],"title":"5.1. The source element\u2019s parent is a model element"}],"url":"https://html.spec.whatwg.org/multipage/webappapis.html#dom-manipulation-task-source"},
+"e2e08d07": {"dfnID":"e2e08d07","dfnText":"transform","external":true,"refSections":[{"refs":[{"id":"ref-for-propdef-transform"}],"title":"8.2.2. Coordinate spaces and length units"}],"url":"https://drafts.csswg.org/css-transforms-1/#propdef-transform"},
 "e56c6177": {"dfnID":"e56c6177","dfnText":"destination type","external":true,"refSections":[{"refs":[{"id":"ref-for-destination-type"}],"title":"15.4. Content Security Policy"}],"url":"https://fetch.spec.whatwg.org/#destination-type"},
 "e5882acf": {"dfnID":"e5882acf","dfnText":"source","external":true,"refSections":[{"refs":[{"id":"ref-for-the-source-element"}],"title":"3.3. Supporting multiple formats"},{"refs":[{"id":"ref-for-the-source-element\u2460"}],"title":"4. The model element"},{"refs":[{"id":"ref-for-the-source-element\u2461"}],"title":"5. source element integration"},{"refs":[{"id":"ref-for-the-source-element\u2462"},{"id":"ref-for-the-source-element\u2463"},{"id":"ref-for-the-source-element\u2464"},{"id":"ref-for-the-source-element\u2465"},{"id":"ref-for-the-source-element\u2466"},{"id":"ref-for-the-source-element\u2467"},{"id":"ref-for-the-source-element\u2468"},{"id":"ref-for-the-source-element\u2460\u24ea"},{"id":"9736d6200"},{"id":"ref-for-the-source-element\u2460\u2460"},{"id":"ref-for-the-source-element\u2460\u2461"},{"id":"ref-for-the-source-element\u2460\u2462"},{"id":"ref-for-the-source-element\u2460\u2463"},{"id":"ref-for-the-source-element\u2460\u2464"},{"id":"ref-for-the-source-element\u2460\u2465"},{"id":"ref-for-the-source-element\u2460\u2466"}],"title":"5.1. The source element\u2019s parent is a model element"},{"refs":[{"id":"ref-for-the-source-element\u2460\u2467"},{"id":"ref-for-the-source-element\u2460\u2468"},{"id":"ref-for-the-source-element\u2461\u24ea"}],"title":"11.2. Integrations with source element"}],"url":"https://html.spec.whatwg.org/multipage/embedded-content.html#the-source-element"},
 "e5a7e26c": {"dfnID":"e5a7e26c","dfnText":"phrasing content","external":true,"refSections":[{"refs":[{"id":"ref-for-phrasing-content-2"}],"title":"4. The model element"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#phrasing-content-2"},
@@ -3120,7 +3157,7 @@ let dfnPanelData = {
 "element-attrdef-model-src": {"dfnID":"element-attrdef-model-src","dfnText":"src","external":false,"refSections":[{"refs":[{"id":"ref-for-element-attrdef-model-src"}],"title":"3.3. Supporting multiple formats"},{"refs":[{"id":"ref-for-element-attrdef-model-src\u2460"},{"id":"ref-for-element-attrdef-model-src\u2461"},{"id":"ref-for-element-attrdef-model-src\u2462"}],"title":"4. The model element"},{"refs":[{"id":"ref-for-element-attrdef-model-src\u2463"}],"title":"4.8. src attribute"},{"refs":[{"id":"ref-for-element-attrdef-model-src\u2464"},{"id":"ref-for-element-attrdef-model-src\u2465"},{"id":"ref-for-element-attrdef-model-src\u2466"}],"title":"5.1. The source element\u2019s parent is a model element"}],"url":"#element-attrdef-model-src"},
 "element-attrdef-model-stagemode": {"dfnID":"element-attrdef-model-stagemode","dfnText":"stagemode","external":false,"refSections":[{"refs":[{"id":"ref-for-element-attrdef-model-stagemode"},{"id":"ref-for-element-attrdef-model-stagemode\u2460"}],"title":"4. The model element"},{"refs":[{"id":"ref-for-element-attrdef-model-stagemode\u2461"},{"id":"ref-for-element-attrdef-model-stagemode\u2462"}],"title":"4.2. stagemode attribute"},{"refs":[{"id":"ref-for-element-attrdef-model-stagemode\u2463"}],"title":"8.2.5. Orbit fit"}],"url":"#element-attrdef-model-stagemode"},
 "element-attrdef-model-width": {"dfnID":"element-attrdef-model-width","dfnText":"width","external":false,"refSections":[{"refs":[{"id":"ref-for-element-attrdef-model-width"}],"title":"4. The model element"},{"refs":[{"id":"ref-for-element-attrdef-model-width\u2460"}],"title":"4.9. width attribute"},{"refs":[{"id":"ref-for-element-attrdef-model-width\u2461"}],"title":"8.2.3. Model bounds and fitting"},{"refs":[{"id":"ref-for-element-attrdef-model-width\u2462"}],"title":"8.2.4. Automatic fitting after resize"},{"refs":[{"id":"ref-for-element-attrdef-model-width\u2463"}],"title":"8.3.1. Replaced-element sizing"}],"url":"#element-attrdef-model-width"},
-"element-space": {"dfnID":"element-space","dfnText":"element space","external":false,"refSections":[{"refs":[{"id":"ref-for-element-space"},{"id":"ref-for-element-space\u2460"}],"title":"8.1.1. Environment map rotation"},{"refs":[{"id":"ref-for-element-space\u2461"},{"id":"ref-for-element-space\u2462"},{"id":"ref-for-element-space\u2463"}],"title":"8.2.2. Coordinate spaces and length units"},{"refs":[{"id":"ref-for-element-space\u2464"},{"id":"ref-for-element-space\u2465"}],"title":"8.2.3. Model bounds and fitting"},{"refs":[{"id":"ref-for-element-space\u2466"}],"title":"8.2.5. Orbit fit"}],"url":"#element-space"},
+"element-space": {"dfnID":"element-space","dfnText":"element space","external":false,"refSections":[{"refs":[{"id":"ref-for-element-space"}],"title":"6.2. orbit"},{"refs":[{"id":"ref-for-element-space\u2460"},{"id":"ref-for-element-space\u2461"},{"id":"ref-for-element-space\u2462"}],"title":"8.1.1. Environment map rotation"},{"refs":[{"id":"ref-for-element-space\u2463"},{"id":"ref-for-element-space\u2464"},{"id":"ref-for-element-space\u2465"},{"id":"ref-for-element-space\u2466"}],"title":"8.2.2. Coordinate spaces and length units"},{"refs":[{"id":"ref-for-element-space\u2467"},{"id":"ref-for-element-space\u2468"},{"id":"ref-for-element-space\u2460\u24ea"}],"title":"8.2.3. Model bounds and fitting"},{"refs":[{"id":"ref-for-element-space\u2460\u2460"}],"title":"8.2.5. Orbit fit"}],"url":"#element-space"},
 "elementdef-model": {"dfnID":"elementdef-model","dfnText":"model","external":false,"refSections":[{"refs":[{"id":"ref-for-elementdef-model\u2461"},{"id":"ref-for-elementdef-model\u2462"},{"id":"ref-for-elementdef-model\u2463"},{"id":"ref-for-elementdef-model\u2464"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-elementdef-model\u2465"}],"title":"2.3. Stateful interaction with model contents"},{"refs":[{"id":"ref-for-elementdef-model\u2466"}],"title":"3.5. Making model accessible"},{"refs":[{"id":"ref-for-elementdef-model\u2467"}],"title":"3.6. Providing a loading preview and fallback content"},{"refs":[{"id":"ref-for-elementdef-model\u2468"},{"id":"ref-for-elementdef-model\u2460\u24ea"},{"id":"ref-for-elementdef-model\u2460\u2460"}],"title":"4. The model element"},{"refs":[{"id":"ref-for-elementdef-model\u2460\u2461"}],"title":"4.1. autoplay attribute"},{"refs":[{"id":"ref-for-elementdef-model\u2460\u2462"}],"title":"4.5. height attribute"},{"refs":[{"id":"ref-for-elementdef-model\u2460\u2463"}],"title":"4.6. loop attribute"},{"refs":[{"id":"ref-for-elementdef-model\u2460\u2464"},{"id":"ref-for-elementdef-model\u2460\u2465"},{"id":"ref-for-elementdef-model\u2460\u2466"}],"title":"4.7. poster attribute"},{"refs":[{"id":"ref-for-elementdef-model\u2460\u2467"}],"title":"4.9. width attribute"},{"refs":[{"id":"ref-for-elementdef-model\u2460\u2468"},{"id":"ref-for-elementdef-model\u2461\u24ea"},{"id":"ref-for-elementdef-model\u2461\u2460"},{"id":"ref-for-elementdef-model\u2461\u2461"},{"id":"ref-for-elementdef-model\u2461\u2462"},{"id":"ref-for-elementdef-model\u2461\u2463"},{"id":"ref-for-elementdef-model\u2461\u2464"},{"id":"ref-for-elementdef-model\u2461\u2465"},{"id":"ref-for-elementdef-model\u2461\u2466"},{"id":"ref-for-elementdef-model\u2461\u2467"},{"id":"ref-for-elementdef-model\u2461\u2468"},{"id":"ref-for-elementdef-model\u2462\u24ea"},{"id":"ref-for-elementdef-model\u2462\u2460"},{"id":"ref-for-elementdef-model\u2462\u2461"}],"title":"5.1. The source element\u2019s parent is a model element"},{"refs":[{"id":"ref-for-elementdef-model\u2462\u2462"},{"id":"ref-for-elementdef-model\u2462\u2463"}],"title":"8.1.1. Environment map rotation"},{"refs":[{"id":"ref-for-elementdef-model\u2462\u2464"}],"title":"8.2. Model pose"},{"refs":[{"id":"ref-for-elementdef-model\u2462\u2465"},{"id":"ref-for-elementdef-model\u2462\u2466"}],"title":"8.2.1. Restrictions on script-assigned transforms"},{"refs":[{"id":"ref-for-elementdef-model\u2462\u2467"},{"id":"ref-for-elementdef-model\u2462\u2468"},{"id":"ref-for-elementdef-model\u2463\u24ea"}],"title":"8.3.1. Replaced-element sizing"},{"refs":[{"id":"ref-for-elementdef-model\u2463\u2460"},{"id":"ref-for-elementdef-model\u2463\u2461"},{"id":"ref-for-elementdef-model\u2463\u2462"},{"id":"ref-for-elementdef-model\u2463\u2463"}],"title":"8.3.2. Poster display"},{"refs":[{"id":"ref-for-elementdef-model\u2463\u2464"}],"title":"9. Events"},{"refs":[{"id":"ref-for-elementdef-model\u2463\u2465"}],"title":"10. Formats"},{"refs":[{"id":"ref-for-elementdef-model\u2463\u2466"},{"id":"ref-for-elementdef-model\u2463\u2467"},{"id":"ref-for-elementdef-model\u2463\u2468"}],"title":"11. HTML Integrations"},{"refs":[{"id":"ref-for-elementdef-model\u2464\u24ea"}],"title":"11.2. Integrations with source element"},{"refs":[{"id":"ref-for-elementdef-model\u2464\u2460"}],"title":"13. Fullscreen integration"},{"refs":[{"id":"ref-for-elementdef-model\u2464\u2461"},{"id":"ref-for-elementdef-model\u2464\u2462"},{"id":"ref-for-elementdef-model\u2464\u2463"},{"id":"ref-for-elementdef-model\u2464\u2464"},{"id":"ref-for-elementdef-model\u2464\u2465"}],"title":"15.1. Secure contexts"},{"refs":[{"id":"ref-for-elementdef-model\u2464\u2466"}],"title":"15.2. CORS"},{"refs":[{"id":"ref-for-elementdef-model\u2464\u2467"}],"title":"16. Accessibility"},{"refs":[{"id":"ref-for-elementdef-model\u2464\u2468"}],"title":"16.2. For authors"},{"refs":[{"id":"ref-for-elementdef-model\u2465\u24ea"}],"title":"16.3. For implementers"}],"url":"#elementdef-model"},
 "f2d2386d": {"dfnID":"f2d2386d","dfnText":"screen","external":true,"refSections":[{"refs":[{"id":"ref-for-valdef-media-screen"},{"id":"ref-for-valdef-media-screen\u2460"}],"title":"5.1. The source element\u2019s parent is a model element"}],"url":"https://drafts.csswg.org/mediaqueries-5/#valdef-media-screen"},
 "f49edb73": {"dfnID":"f49edb73","dfnText":"expose a user interface to the user","external":true,"refSections":[{"refs":[{"id":"ref-for-expose-a-user-interface-to-the-user"}],"title":"8.3.1. Replaced-element sizing"}],"url":"https://html.spec.whatwg.org/multipage/media.html#expose-a-user-interface-to-the-user"},
@@ -3136,7 +3173,7 @@ let dfnPanelData = {
 "model-renderer": {"dfnID":"model-renderer","dfnText":"model renderer","external":false,"refSections":[{"refs":[{"id":"ref-for-model-renderer"}],"title":"8.2.1. Restrictions on script-assigned transforms"}],"url":"#model-renderer"},
 "model-resource-loading-is-permitted": {"dfnID":"model-resource-loading-is-permitted","dfnText":"model resource loading is permitted","external":false,"refSections":[{"refs":[{"id":"ref-for-model-resource-loading-is-permitted"}],"title":"8.3.2. Poster display"},{"refs":[{"id":"ref-for-model-resource-loading-is-permitted\u2460"},{"id":"ref-for-model-resource-loading-is-permitted\u2461"},{"id":"ref-for-model-resource-loading-is-permitted\u2462"}],"title":"15.1. Secure contexts"}],"url":"#model-resource-loading-is-permitted"},
 "model-selected-source-url": {"dfnID":"model-selected-source-url","dfnText":"selected source URL","external":false,"refSections":[{"refs":[{"id":"ref-for-model-selected-source-url"},{"id":"ref-for-model-selected-source-url\u2460"}],"title":"5.1. The source element\u2019s parent is a model element"},{"refs":[{"id":"ref-for-model-selected-source-url\u2461"}],"title":"15.1. Secure contexts"}],"url":"#model-selected-source-url"},
-"model-space": {"dfnID":"model-space","dfnText":"model space","external":false,"refSections":[{"refs":[{"id":"ref-for-model-space"},{"id":"ref-for-model-space\u2460"},{"id":"ref-for-model-space\u2461"}],"title":"8.2.2. Coordinate spaces and length units"},{"refs":[{"id":"ref-for-model-space\u2462"},{"id":"ref-for-model-space\u2463"}],"title":"8.2.3. Model bounds and fitting"}],"url":"#model-space"},
+"model-space": {"dfnID":"model-space","dfnText":"model space","external":false,"refSections":[{"refs":[{"id":"ref-for-model-space"},{"id":"ref-for-model-space\u2460"},{"id":"ref-for-model-space\u2461"},{"id":"ref-for-model-space\u2462"}],"title":"8.2.2. Coordinate spaces and length units"},{"refs":[{"id":"ref-for-model-space\u2463"},{"id":"ref-for-model-space\u2464"},{"id":"ref-for-model-space\u2465"}],"title":"8.2.3. Model bounds and fitting"},{"refs":[{"id":"ref-for-model-space\u2466"}],"title":"8.2.5. Orbit fit"}],"url":"#model-space"},
 "orbit-fit": {"dfnID":"orbit-fit","dfnText":"orbit fit","external":false,"refSections":[],"url":"#orbit-fit"},
 "orbit-fit-algorithm": {"dfnID":"orbit-fit-algorithm","dfnText":"orbit fit algorithm","external":false,"refSections":[{"refs":[{"id":"ref-for-orbit-fit-algorithm"}],"title":"8.2.3. Model bounds and fitting"},{"refs":[{"id":"ref-for-orbit-fit-algorithm\u2460"},{"id":"ref-for-orbit-fit-algorithm\u2461"}],"title":"8.2.4. Automatic fitting after resize"},{"refs":[{"id":"ref-for-orbit-fit-algorithm\u2462"}],"title":"8.2.5. Orbit fit"}],"url":"#orbit-fit-algorithm"},
 "physical-presentation-space": {"dfnID":"physical-presentation-space","dfnText":"physical presentation space","external":false,"refSections":[{"refs":[{"id":"ref-for-physical-presentation-space"},{"id":"ref-for-physical-presentation-space\u2460"}],"title":"8.2.2. Coordinate spaces and length units"}],"url":"#physical-presentation-space"},
@@ -3498,6 +3535,7 @@ let refsData = {
 "https://drafts.csswg.org/css-images-3/#default-object-size": {"displayText":"default object size","export":true,"for_":[],"level":"3","normative":true,"shortname":"css-images","spec":"css-images-3","status":"current","text":"default object size","type":"dfn","url":"https://drafts.csswg.org/css-images-3/#default-object-size"},
 "https://drafts.csswg.org/css-images-3/#natural-dimensions": {"displayText":"natural dimension","export":true,"for_":[],"level":"3","normative":true,"shortname":"css-images","spec":"css-images-3","status":"current","text":"natural dimension","type":"dfn","url":"https://drafts.csswg.org/css-images-3/#natural-dimensions"},
 "https://drafts.csswg.org/css-sizing-3/#sizing-property": {"displayText":"sizing property","export":true,"for_":[],"level":"3","normative":true,"shortname":"css-sizing","spec":"css-sizing-3","status":"current","text":"sizing property","type":"dfn","url":"https://drafts.csswg.org/css-sizing-3/#sizing-property"},
+"https://drafts.csswg.org/css-transforms-1/#propdef-transform": {"displayText":"transform","export":true,"for_":[],"level":"1","normative":true,"shortname":"css-transforms","spec":"css-transforms-1","status":"current","text":"transform","type":"property","url":"https://drafts.csswg.org/css-transforms-1/#propdef-transform"},
 "https://drafts.csswg.org/css-values-4/#absolute-length": {"displayText":"absolute length","export":false,"for_":[],"level":"4","normative":true,"shortname":"css-values","spec":"css-values-4","status":"current","text":"absolute length","type":"dfn","url":"https://drafts.csswg.org/css-values-4/#absolute-length"},
 "https://drafts.csswg.org/css-values-4/#reference-pixel": {"displayText":"reference pixel","export":true,"for_":[],"level":"4","normative":true,"shortname":"css-values","spec":"css-values-4","status":"current","text":"reference pixel","type":"dfn","url":"https://drafts.csswg.org/css-values-4/#reference-pixel"},
 "https://drafts.csswg.org/cssom-view-1/#dom-visualviewport-scale": {"displayText":"scale","export":true,"for_":["VisualViewport"],"level":"1","normative":true,"shortname":"cssom-view","spec":"cssom-view-1","status":"current","text":"scale","type":"attribute","url":"https://drafts.csswg.org/cssom-view-1/#dom-visualviewport-scale"},
