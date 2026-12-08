@@ -263,6 +263,7 @@ for different color schemes and formats:
 :: <{model/loop}> — Whether to repeat the model's animation
 :: <{model/poster}> — Image preview to show before the model is ready to display
 :: <{model/src}> — Address of the resource
+:: <{model/surfacecolor}> — Base color for a model without authored materials
 :: <{model/width}> — Horizontal dimension
 
 : DOM Interface
@@ -279,6 +280,7 @@ interface HTMLModelElement : HTMLElement {
   [CEReactions, Reflect] attribute boolean loop;
   [CEReactions] attribute DOMString? crossOrigin;
   [CEReactions, ReflectURL] attribute USVString poster;
+  [CEReactions, Reflect] attribute DOMString surfaceColor;
 
   readonly attribute Promise&lt;HTMLModelElement&gt; ready;
   readonly attribute DOMPointReadOnly boundingBoxCenter;
@@ -460,6 +462,64 @@ MUST contain a [=valid non-empty URL potentially surrounded by spaces=]. The
 {{HTMLModelElement/src}} IDL attribute MUST [=reflect=] the content attribute as a
 URL.
 
+## <dfn element-attr for="model">surfacecolor</dfn> attribute ## {#surfacecolor-attribute}
+
+The <{model/surfacecolor}> attribute specifies the base (diffuse) color of the
+default material for a model resource without authored materials, such as STL.
+If present, its value MUST be a CSS <<color>> as defined in [[CSS-COLOR-4]].
+The {{HTMLModelElement/surfaceColor}} IDL attribute MUST [=reflect=] the
+<{model/surfacecolor}> content attribute.
+
+Each <{model}> element has a <dfn noexport>stored surface color</dfn>, which is a
+CSS color, initially opaque white. It is determined when a new model load begins
+and retained for that loaded resource, including when its renderer is recreated.
+
+<div class="algorithm" data-algorithm="determine-model-surface-color">
+
+To <dfn noexport>determine a model surface color</dfn> for a <{model}> element
+|element|:
+
+  1. If |element| has no <{model/surfacecolor}> attribute, return opaque white.
+  1. Let |color| be the result of
+    [=parse a CSS <color> value|parsing a CSS &lt;color&gt; value=],
+    given |element|'s <{model/surfacecolor}> attribute value and |element| as
+    the context element.
+  1. If |color| is failure, return opaque white.
+  1. Set |color|'s alpha component to 1, preserving its color components.
+  1. Return |color|.
+
+</div>
+
+Before a newly loaded resource is displayed or its {{HTMLModelElement/ready}}
+promise is resolved, if it has no authored materials, the user agent MUST supply
+an opaque default material and use the [=stored surface color=] as that material's
+base color. Color-space conversions MUST follow
+[[CSS-COLOR-4#color-conversion|Converting Colors]] in [[CSS-COLOR-4]].
+For a resource that supplies its own materials, <{model/surfacecolor}> MUST have
+no effect on those materials.
+
+An absent, empty, or invalid value MUST use opaque white and MUST NOT cause model
+loading to fail.
+When <{model/surfacecolor}> is set, changed, or removed, the user agent MUST
+[=update the model source=] for the element with `forceReload` set to true.
+
+Note: Context-dependent colors, such as ''currentcolor'', are resolved when the
+  model load begins. Changes to the element's CSS alone do not update the stored
+  surface color or reload the model.
+
+<div class="example" id="example-model-surfacecolor">
+
+This material-less model uses opaque red. The alpha component in the attribute
+value is ignored:
+
+```html
+<model src="3d-assets/part.stl" surfacecolor="rgb(255 0 0 / 50%)">
+  <img src="image-assets/part.png" alt="A replacement part">
+</model>
+```
+
+</div>
+
 ## <dfn element-attr for="model">width</dfn> attribute ## {#width-attribute}
 
 The <{model/width}> attribute, if specified, MUST have a value that is a
@@ -524,11 +584,13 @@ return a URL or null as follows:
 
 <div class="algorithm" data-algorithm="update-model-source">
 
-To <dfn noexport>update the model source</dfn> for a <{model}> element |element|:
+To <dfn noexport>update the model source</dfn> for a <{model}> element |element|,
+with an optional boolean |forceReload|, defaulting to false:
 
   1. Let |url| be the result of [=select a model source=] for |element|.
   1. If |url| and |element|'s [=model/selected source URL=] are both null, return.
-  1. If both are URLs whose [=URL serializer|serializations=] are identical, return.
+  1. If |forceReload| is false and both are URLs whose
+    [=URL serializer|serializations=] are identical, return.
   1. Abort any pending model fetch and decoding operations for |element| and
     discard its previous model content, stored bounds, and animation playback state.
     Any completion of an aborted load MUST be ignored.
@@ -539,6 +601,8 @@ To <dfn noexport>update the model source</dfn> for a <{model}> element |element|
   1. Reject |element|'s unsettled {{HTMLModelElement/ready}} promise, if any,
     with an {{AbortError}} exception, and replace it with [=a new promise=].
   1. Set |element|'s [=model/selected source URL=] to |url|.
+  1. Set |element|'s [=stored surface color=] to the result of
+    [=determine a model surface color=] for |element|.
   1. If |url| is null, [=queue an element task=] on the
     [=DOM manipulation task source=] given |element| to [=fire an event=]
     named `error` at |element|.
