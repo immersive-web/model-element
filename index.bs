@@ -584,10 +584,10 @@ given |insertedNode|, are extended with the following additional step:
 <div class="algorithm" data-algorithm="model-source-removing-steps">
 
 The <{source}> [=source removing steps|HTML element removing steps=],
-given <var ignore>removedNode</var>, |isSubtreeRoot|, and |oldAncestor|,
+given |removedNode| and |oldAncestor|,
 are extended with the following additional step:
 
-  1. If |isSubtreeRoot| is true and |oldAncestor| is a <{model}> element,
+  1. If |removedNode|'s parent is null and |oldAncestor| is a <{model}> element,
     [=update the model source=] for |oldAncestor|.
 
 </div>
@@ -595,10 +595,10 @@ are extended with the following additional step:
 <div class="algorithm" data-algorithm="model-source-moving-steps">
 
 The <{source}> [=source moving steps|HTML element moving steps=],
-given |movedNode|, |isSubtreeRoot|, and |oldAncestor|,
+given |movedNode|, |oldAncestor|, and |subtreeRoot|,
 are extended with the following additional steps:
 
-  1. If |isSubtreeRoot| is false, return.
+  1. If |movedNode| is not |subtreeRoot|, return.
   1. If |oldAncestor| is a <{model}> element,
     [=update the model source=] for |oldAncestor|.
   1. If |movedNode|'s parent is a <{model}> element other than |oldAncestor|,
