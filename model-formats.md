@@ -171,7 +171,7 @@ The model-space bounds must fit in finite 32-bit floats, including their side le
 
 ### Format extensions
 
-The baseline uses standard STL triangle geometry. Colors, textures, and material definitions are outside that geometry payload. The discussion raised HTML material definitions as a separate topic. [GitHub issue](https://github.com/immersive-web/model-element/issues/189) · [W3C discussion](https://www.w3.org/2026/12/01-immersive-web-minutes.html#5634)
+The baseline uses standard STL triangle geometry. Colors, textures, and material definitions are outside that geometry payload. The `<model>` element's `surfacecolor` attribute specifies the base (diffuse) color of the STL model's default material using CSS `<color>` syntax. Its alpha component is ignored, so the material remains fully opaque. If the attribute is absent, empty, or invalid, the default color is opaque white. [Surfacecolor attribute](https://immersive-web.github.io/model-element/#surfacecolor-attribute) · [GitHub issue #189](https://github.com/immersive-web/model-element/issues/189)
 
 ## Format selection and fallback
 
