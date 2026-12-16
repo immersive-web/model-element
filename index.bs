@@ -282,6 +282,13 @@ interface HTMLModelElement : HTMLElement {
   [CEReactions, ReflectURL] attribute USVString poster;
   [CEReactions, Reflect] attribute DOMString surfaceColor;
 
+  attribute double currentTime;
+  readonly attribute double duration;
+  attribute double playbackRate;
+  readonly attribute boolean paused;
+  Promise&lt;undefined&gt; play();
+  Promise&lt;undefined&gt; pause();
+
   readonly attribute Promise&lt;HTMLModelElement&gt; ready;
   readonly attribute DOMPointReadOnly boundingBoxCenter;
   readonly attribute DOMPointReadOnly boundingBoxExtents;
@@ -313,27 +320,9 @@ the model's animation starts automatically when a new model resource is loaded.
 The {{HTMLModelElement/autoplay}} IDL attribute MUST [=reflect=] the content
 attribute.
 
-After the initial bounds calculation and fitting for a newly loaded model
-resource, and before resolving {{HTMLModelElement/ready}}, the user agent MUST
-[=initialize model animation playback=] for the element.
-
-<div class="algorithm" data-algorithm="initialize-model-animation-playback">
-
-To <dfn noexport>initialize model animation playback</dfn> for a <{model}> element
-|element|:
-
-  1. If |element|'s loaded model resource contains no animation, return.
-  1. Set the animation to its first frame and initialize playback in the paused
-    state.
-  1. If |element| has an <{model/autoplay}> attribute, begin animation playback.
-
-</div>
-
-After playback has been initialized, adding, removing, or changing
-<{model/autoplay}> MUST NOT by itself start, pause, or restart the current
-animation. Its value is used when initializing a subsequently loaded model
-resource; recreating a renderer for the same resource MUST NOT reapply autoplay
-in place of the resource's existing playback state.
+The user agent consults this attribute when initializing [[#animation-playback]].
+After initialization, changes to <{model/autoplay}> MUST NOT start, pause, or
+restart the current animation.
 
 Note: Autoplay controls initial animation playback and does not require eager
   resource loading. A user agent can still defer loading an offscreen model.
@@ -374,25 +363,9 @@ The <{model/loop}> attribute is a [=boolean attribute=] that controls repetition
 of the model's animation. The {{HTMLModelElement/loop}} IDL attribute MUST
 [=reflect=] the content attribute.
 
-When a playing animation with non-zero duration reaches its end during forward
-playback or its beginning during reverse playback, the user agent MUST
-[=handle a model animation boundary=] for the element.
-
-<div class="algorithm" data-algorithm="handle-model-animation-boundary">
-
-To <dfn noexport>handle a model animation boundary</dfn> for a <{model}> element
-|element|:
-
-  1. If |element| has no <{model/loop}> attribute, pause the animation at the
-    endpoint it reached and return.
-  1. If playback is forward, seek to the animation's beginning; otherwise, seek
-    to its end.
-  1. Continue playback with the same direction and speed.
-
-</div>
-
-Changes to <{model/loop}> MUST affect subsequent boundary handling. They MUST NOT
-by themselves start, pause, or restart playback.
+The user agent consults this attribute when playback reaches an endpoint, as
+defined in [[#animation-playback]]. Changes to <{model/loop}> MUST NOT by
+themselves start, pause, or restart playback.
 
 Note: The [HTML media loop attribute](https://html.spec.whatwg.org/multipage/media.html#attr-media-loop)
   describes the same forward-playback behavior. Model looping also applies to
@@ -592,8 +565,9 @@ with an optional boolean |forceReload|, defaulting to false:
   1. If |forceReload| is false and both are URLs whose
     [=URL serializer|serializations=] are identical, return.
   1. Abort any pending model fetch and decoding operations for |element| and
-    discard its previous model content, stored bounds, and animation playback state.
+    discard its previous model content and stored bounds.
     Any completion of an aborted load MUST be ignored.
+  1. [=Reset model animation playback=] for |element|.
   1. [=Update the model entity transform=] for |element|, given the identity matrix.
   1. Set |element|'s {{HTMLModelElement/boundingBoxCenter}} and
     {{HTMLModelElement/boundingBoxExtents}} to separate new {{DOMPointReadOnly}}
@@ -667,6 +641,160 @@ are extended with the following additional steps:
     [=update the model source=] for |oldAncestor|.
   1. If |movedNode|'s parent is a <{model}> element other than |oldAncestor|,
     [=update the model source=] for that parent.
+
+</div>
+
+# Animation playback # {#animation-playback}
+
+Each <{model}> element has the following associated values:
+
+: <dfn noexport>model animation</dfn>
+:: The selected animation, or null. Initially null.
+: <dfn noexport>model animation position</dfn>
+:: The current time in the selected animation, in seconds. Initially zero.
+: <dfn noexport>model animation playback state</dfn>
+:: One of paused, playing, or finished. Initially paused.
+: <dfn noexport>model playback rate</dfn>
+:: The number of animation seconds to advance per elapsed second during
+    playback. Initially 1. This value applies across model resource loads.
+
+The <dfn noexport>model animation duration</dfn> is the duration of the
+[=model animation=] in seconds, or zero if the animation is null.
+
+Before calculating the bounds of a newly loaded resource, the user agent MUST
+set the [=model animation=] to the first animation made available by the
+resource decoder, or null if none is available, and set the
+[=model animation position=] to zero.
+After initial fitting and before resolving {{HTMLModelElement/ready}}, the user
+agent MUST set the [=model animation playback state=] to playing if the
+<{model/autoplay}> attribute is present and the [=model animation duration=] is
+greater than zero, or paused otherwise.
+
+Rendering suspension and renderer recreation for the same resource MUST
+preserve the animation state. A playing animation continues to advance while
+its rendering is suspended.
+
+<div class="algorithm" data-algorithm="reset-model-animation-playback">
+
+To <dfn noexport>reset model animation playback</dfn> for a <{model}> element
+|element|:
+
+  1. Set |element|'s [=model animation=] to null.
+  1. Set |element|'s [=model animation position=] to zero.
+  1. Set |element|'s [=model animation playback state=] to paused.
+
+</div>
+
+## Playback properties ## {#model-animation-properties}
+
+The {{HTMLModelElement/duration}} getter steps are to return this element's
+[=model animation duration=].
+
+The {{HTMLModelElement/paused}} getter steps are to return true if this
+element's [=model animation playback state=] is paused or finished, and false
+otherwise.
+
+The {{HTMLModelElement/playbackRate}} getter steps are to return this element's
+[=model playback rate=]. The setter steps, given a value, are to set the
+element's [=model playback rate=] to that value. A positive rate plays forward
+and a negative rate plays backward. A rate of zero holds the current position
+without pausing playback. A rate change applies from the current position.
+
+The {{HTMLModelElement/currentTime}} getter steps are to return this element's
+[=model animation position=].
+
+<div class="algorithm" data-algorithm="set-model-current-time">
+
+The {{HTMLModelElement/currentTime}} setter steps, given |time|, are:
+
+  1. Let |element| be this <{model}> element.
+  1. Let |duration| be |element|'s [=model animation duration=].
+  1. If |duration| is zero, return.
+  1. Set |element|'s [=model animation position=] to |time| clamped to the
+    inclusive range from zero to |duration|.
+  1. If |element|'s [=model animation playback state=] is finished, set it to
+    paused.
+
+</div>
+
+A seek updates the animation position synchronously. The user agent MUST use
+the new position to update the model's pose, including when playback is paused.
+
+## Playing and pausing ## {#model-animation-play-and-pause}
+
+The {{HTMLModelElement/play()}} method steps are to return the result of
+[=set model animation paused|setting model animation paused=] for this element,
+given false.
+
+The {{HTMLModelElement/pause()}} method steps are to return the result of
+[=set model animation paused|setting model animation paused=] for this element,
+given true.
+
+<div class="algorithm" data-algorithm="set-model-animation-paused">
+
+To <dfn noexport>set model animation paused</dfn> for a <{model}> element
+|element|, given a boolean |shouldPause|:
+
+  1. Let |promise| be [=a new promise=].
+  1. If [=model content is available=] is false for |element|, reject |promise|
+    with `undefined` and return |promise|.
+  1. Let |ready| be |element|'s {{HTMLModelElement/ready}} promise.
+  1. [=Queue an element task=] on the [=DOM manipulation task source=] given
+    |element| to run these steps:
+    1. If |element|'s {{HTMLModelElement/ready}} promise is no longer |ready|
+        or [=model content is available=] is false for |element|, reject
+        |promise| with `undefined` and return.
+    1. If |shouldPause| is true:
+        1. If |element|'s [=model animation playback state=] is playing, set it
+            to paused.
+    1. Otherwise:
+        1. If |element|'s [=model animation duration=] is zero, reject
+            |promise| with `undefined` and return.
+        1. If |element|'s [=model animation playback state=] is finished, set
+            |element|'s [=model animation position=] to zero.
+        1. Set |element|'s [=model animation playback state=] to playing.
+    1. Resolve |promise| with `undefined`.
+  1. Return |promise|.
+
+</div>
+
+<div class="example" id="example-model-reverse-playback">
+
+To play an animation backward from its last frame, seek to its duration and
+set a negative playback rate:
+
+```js
+const model = document.querySelector("model");
+await model.ready;
+model.currentTime = model.duration;
+model.playbackRate = -1;
+await model.play();
+```
+
+</div>
+
+## Animation endpoints ## {#model-animation-endpoints}
+
+While the [=model animation playback state=] is playing, the user agent MUST
+advance the [=model animation position=] according to elapsed time and the
+[=model playback rate=]. It MUST use the resulting position to evaluate the
+animation.
+
+When forward playback reaches the [=model animation duration=], or reverse
+playback reaches zero, the user agent MUST [=handle a model animation boundary=].
+
+<div class="algorithm" data-algorithm="handle-model-animation-boundary">
+
+To <dfn noexport>handle a model animation boundary</dfn> for a <{model}> element
+|element|:
+
+  1. If |element| has no <{model/loop}> attribute, set its
+    [=model animation playback state=] to finished and retain the position at
+    the endpoint it reached. Return.
+  1. If |element|'s [=model playback rate=] is positive, set its
+    [=model animation position=] to zero. Otherwise, set it to the
+    [=model animation duration=].
+  1. Continue playback with the same direction and speed.
 
 </div>
 
@@ -1029,8 +1157,8 @@ in `none` mode, or the [=orbit fit algorithm=] in `orbit` mode.
 
 The <dfn>bounding box calculation algorithm</dfn> consists of the following steps.
 
-  1. With the model scene loaded and normalized to [=model space=], set the animation to
-    the first frame if present.
+  1. With the model scene loaded and normalized to [=model space=], evaluate
+    the [=model animation=], if present, at position zero.
   1. let |max| be a [=new=] {{DOMPoint}} with values of `-Infinity`.
   1. let |min| be a [=new=] {{DOMPoint}} with values of `Infinity`.
   1. let |queue| be an empty [=list=] of elements.
@@ -1378,6 +1506,7 @@ To <dfn noexport>block model resource loading</dfn> for a <{model}> element
     |element|, and MUST NOT start new ones while loading remains blocked.
   1. Stop rendering |element|'s model and environment map, including any
     previously loaded content.
+  1. [=Reset model animation playback=] for |element|.
   1. Set |element|'s [=model/selected source URL=] to null.
   1. Reject any unsettled {{HTMLModelElement/ready}} and
     {{HTMLModelElement/environmentMapReady}} promises of |element|, if they
