@@ -8,7 +8,7 @@
   <meta content="Bikeshed version e0b165ae4, updated Mon Nov 2 15:16:49 2026 -0800" name="generator">
   <link href="https://immersive-web.github.io/model-element/" rel="canonical">
   <link href="https://www.w3.org/2008/site/images/favicon.ico" rel="icon">
-  <meta content="5b428af97a42067535f8d04f3ab10c041960a4f8" name="revision">
+  <meta content="a48ca21c9b323992d21183c0037a01d210517a19" name="revision">
   <meta content="dark light" name="color-scheme">
   <link href="https://www.w3.org/StyleSheets/TR/2021/dark.css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css">
 <style>/* Boilerplate: style-autolinks */
@@ -781,7 +781,7 @@ var[data-var-color="6"] { --var-vg: #FFBCF2; }
 </p>
    <h1 class="no-ref p-name" id="title">The &lt;model> element</h1>
    <p id="w3c-state"><a href="https://www.w3.org/standards/types/#CG-DRAFT">Draft Community Group Report</a>,
-    <time class="dt-updated" datetime="2026-12-15">15 December 2026</time></p>
+    <time class="dt-updated" datetime="2026-12-16">16 December 2026</time></p>
    <details open>
     <summary>More details about this document</summary>
     <div data-fill-with="spec-metadata">
@@ -848,7 +848,8 @@ var[data-var-color="6"] { --var-vg: #FFBCF2; }
       <li><a href="#loop-attribute"><span class="secno">4.6</span> <span class="content"><span><code>loop</code></span> attribute</span></a>
       <li><a href="#poster-attribute"><span class="secno">4.7</span> <span class="content"><span><code>poster</code></span> attribute</span></a>
       <li><a href="#src-attribute"><span class="secno">4.8</span> <span class="content"><span><code>src</code></span> attribute</span></a>
-      <li><a href="#width-attribute"><span class="secno">4.9</span> <span class="content"><span><code>width</code></span> attribute</span></a>
+      <li><a href="#surfacecolor-attribute"><span class="secno">4.9</span> <span class="content"><span><code>surfacecolor</code></span> attribute</span></a>
+      <li><a href="#width-attribute"><span class="secno">4.10</span> <span class="content"><span><code>width</code></span> attribute</span></a>
      </ol>
     <li>
      <a href="#source-element-integration"><span class="secno">5</span> <span class="content"><code><span>source</span></code> element integration</span></a>
@@ -1127,6 +1128,8 @@ then <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/dom.ht
     <dd data-md>
      <p><code><a data-link-type="element-sub" href="#element-attrdef-model-src" id="ref-for-element-attrdef-model-src③">src</a></code> — Address of the resource</p>
     <dd data-md>
+     <p><code><a data-link-type="element-sub" href="#element-attrdef-model-surfacecolor" id="ref-for-element-attrdef-model-surfacecolor">surfacecolor</a></code> — Base color for a model without authored materials</p>
+    <dd data-md>
      <p><code><a data-link-type="element-sub" href="#element-attrdef-model-width" id="ref-for-element-attrdef-model-width">width</a></code> — Horizontal dimension</p>
     <dt data-md>DOM Interface
     <dd data-md>
@@ -1142,6 +1145,7 @@ the embedded resource.</p>
   [<a class="idl-code" data-link-type="extended-attribute" href="https://html.spec.whatwg.org/multipage/custom-elements.html#cereactions" id="ref-for-cereactions④"><c- g>CEReactions</c-></a>, <a class="idl-code" data-link-type="extended-attribute" href="https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#xattr-reflect" id="ref-for-xattr-reflect③"><c- g>Reflect</c-></a>] <c- b>attribute</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-boolean" id="ref-for-idl-boolean①"><c- b>boolean</c-></a> <dfn class="dfn-paneled idl-code" data-dfn-for="HTMLModelElement" data-dfn-type="attribute" data-export data-type="boolean" id="dom-htmlmodelelement-loop"><code><c- g>loop</c-></code></dfn>;
   [<a class="idl-code" data-link-type="extended-attribute" href="https://html.spec.whatwg.org/multipage/custom-elements.html#cereactions" id="ref-for-cereactions⑤"><c- g>CEReactions</c-></a>] <c- b>attribute</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-DOMString" id="ref-for-idl-DOMString"><c- b>DOMString</c-></a>? <dfn class="dfn-paneled idl-code" data-dfn-for="HTMLModelElement" data-dfn-type="attribute" data-export data-type="DOMString?" id="dom-htmlmodelelement-crossorigin"><code><c- g>crossOrigin</c-></code></dfn>;
   [<a class="idl-code" data-link-type="extended-attribute" href="https://html.spec.whatwg.org/multipage/custom-elements.html#cereactions" id="ref-for-cereactions⑥"><c- g>CEReactions</c-></a>, <a class="idl-code" data-link-type="extended-attribute" href="https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#xattr-reflecturl" id="ref-for-xattr-reflecturl①"><c- g>ReflectURL</c-></a>] <c- b>attribute</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-USVString" id="ref-for-idl-USVString①"><c- b>USVString</c-></a> <dfn class="dfn-paneled idl-code" data-dfn-for="HTMLModelElement" data-dfn-type="attribute" data-export data-type="USVString" id="dom-htmlmodelelement-poster"><code><c- g>poster</c-></code></dfn>;
+  [<a class="idl-code" data-link-type="extended-attribute" href="https://html.spec.whatwg.org/multipage/custom-elements.html#cereactions" id="ref-for-cereactions⑦"><c- g>CEReactions</c-></a>, <a class="idl-code" data-link-type="extended-attribute" href="https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#xattr-reflect" id="ref-for-xattr-reflect④"><c- g>Reflect</c-></a>] <c- b>attribute</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-DOMString" id="ref-for-idl-DOMString①"><c- b>DOMString</c-></a> <dfn class="dfn-paneled idl-code" data-dfn-for="HTMLModelElement" data-dfn-type="attribute" data-export data-type="DOMString" id="dom-htmlmodelelement-surfacecolor"><code><c- g>surfaceColor</c-></code></dfn>;
 
   <c- b>readonly</c-> <c- b>attribute</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-promise" id="ref-for-idl-promise"><c- b>Promise</c-></a>&lt;<a data-link-type="idl-name" href="#htmlmodelelement" id="ref-for-htmlmodelelement②"><c- n>HTMLModelElement</c-></a>> <dfn class="dfn-paneled idl-code" data-dfn-for="HTMLModelElement" data-dfn-type="attribute" data-export data-readonly data-type="Promise<HTMLModelElement>" id="dom-htmlmodelelement-ready"><code><c- g>ready</c-></code></dfn>;
   <c- b>readonly</c-> <c- b>attribute</c-> <a data-link-type="idl-name" href="https://drafts.csswg.org/geometry-1/#dompointreadonly" id="ref-for-dompointreadonly"><c- n>DOMPointReadOnly</c-></a> <dfn class="dfn-paneled idl-code" data-dfn-for="HTMLModelElement" data-dfn-type="attribute" data-export data-readonly data-type="DOMPointReadOnly" id="dom-htmlmodelelement-boundingboxcenter"><code><c- g>boundingBoxCenter</c-></code></dfn>;
@@ -1153,7 +1157,7 @@ the embedded resource.</p>
   <c- b>readonly</c-> <c- b>attribute</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-promise" id="ref-for-idl-promise①"><c- b>Promise</c-></a>&lt;<a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-undefined" id="ref-for-idl-undefined"><c- b>undefined</c-></a>> <dfn class="dfn-paneled idl-code" data-dfn-for="HTMLModelElement" data-dfn-type="attribute" data-export data-readonly data-type="Promise<undefined>" id="dom-htmlmodelelement-environmentmapready"><code><c- g>environmentMapReady</c-></code></dfn>;
   <c- b>attribute</c-> <a data-link-type="idl-name" href="https://drafts.csswg.org/geometry-1/#dommatrixreadonly" id="ref-for-dommatrixreadonly①"><c- n>DOMMatrixReadOnly</c-></a> <dfn class="dfn-paneled idl-code" data-dfn-for="HTMLModelElement" data-dfn-type="attribute" data-export data-type="DOMMatrixReadOnly" id="dom-htmlmodelelement-environmentmaprotation"><code><c- g>environmentMapRotation</c-></code></dfn>;
 
-  [<a class="idl-code" data-link-type="extended-attribute" href="https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#xattr-reflect" id="ref-for-xattr-reflect④"><c- g>Reflect</c-></a>=<a data-link-type="idl-name"><c- n>stagemode</c-></a>] <c- b>attribute</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-DOMString" id="ref-for-idl-DOMString①"><c- b>DOMString</c-></a> <dfn class="dfn-paneled idl-code" data-dfn-for="HTMLModelElement" data-dfn-type="attribute" data-export data-type="DOMString" id="dom-htmlmodelelement-stagemode"><code><c- g>stageMode</c-></code></dfn>;
+  [<a class="idl-code" data-link-type="extended-attribute" href="https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#xattr-reflect" id="ref-for-xattr-reflect⑤"><c- g>Reflect</c-></a>=<a data-link-type="idl-name"><c- n>stagemode</c-></a>] <c- b>attribute</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-DOMString" id="ref-for-idl-DOMString②"><c- b>DOMString</c-></a> <dfn class="dfn-paneled idl-code" data-dfn-for="HTMLModelElement" data-dfn-type="attribute" data-export data-type="DOMString" id="dom-htmlmodelelement-stagemode"><code><c- g>stageMode</c-></code></dfn>;
 };
 </pre>
    <p>The <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑨">model</a></code> element is used for embedding 3D models into a document.
@@ -1299,34 +1303,87 @@ reject that promise or cause the element to display its fallback content.</p>
 MUST contain a <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/urls-and-fetching.html#valid-non-empty-url-potentially-surrounded-by-spaces" id="ref-for-valid-non-empty-url-potentially-surrounded-by-spaces①">valid non-empty URL potentially surrounded by spaces</a>. The
 <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-src" id="ref-for-dom-htmlmodelelement-src">src</a></code> IDL attribute MUST <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#reflect" id="ref-for-reflect⑤">reflect</a> the content attribute as a
 URL.</p>
-   <h3 class="heading settled" data-level="4.9" id="width-attribute"><span class="secno">4.9. </span><span class="content"><dfn class="dfn-paneled" data-dfn-for="model" data-dfn-type="element-attr" data-export id="element-attrdef-model-width"><code>width</code></dfn> attribute</span><a class="self-link" href="#width-attribute"></a></h3>
+   <h3 class="heading settled" data-level="4.9" id="surfacecolor-attribute"><span class="secno">4.9. </span><span class="content"><dfn class="dfn-paneled" data-dfn-for="model" data-dfn-type="element-attr" data-export id="element-attrdef-model-surfacecolor"><code>surfacecolor</code></dfn> attribute</span><a class="self-link" href="#surfacecolor-attribute"></a></h3>
+   <p>The <code><a data-link-type="element-sub" href="#element-attrdef-model-surfacecolor" id="ref-for-element-attrdef-model-surfacecolor①">surfacecolor</a></code> attribute specifies the base (diffuse) color of the
+default material for a model resource without authored materials, such as STL.
+If present, its value MUST be a CSS <a class="css production" data-link-type="type" href="https://drafts.csswg.org/css-color-5/#typedef-color" id="ref-for-typedef-color">&lt;color></a> as defined in <a data-link-type="biblio" href="#biblio-css-color-4" title="CSS Color Module Level 4">[CSS-COLOR-4]</a>.
+The <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-surfacecolor" id="ref-for-dom-htmlmodelelement-surfacecolor">surfaceColor</a></code> IDL attribute MUST <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#reflect" id="ref-for-reflect⑥">reflect</a> the
+<code><a data-link-type="element-sub" href="#element-attrdef-model-surfacecolor" id="ref-for-element-attrdef-model-surfacecolor②">surfacecolor</a></code> content attribute.</p>
+   <p>Each <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model①⑧">model</a></code> element has a <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="stored-surface-color">stored surface color</dfn>, which is a
+CSS color, initially opaque white. It is determined when a new model load begins
+and retained for that loaded resource, including when its renderer is recreated.</p>
+   <div class="algorithm" data-algorithm="determine-model-surface-color">
+    <p>To <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="determine-a-model-surface-color">determine a model surface color</dfn> for a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model①⑨">model</a></code> element
+<var>element</var>:</p>
+    <ol>
+     <li data-md>
+      <p>If <var>element</var> has no <code><a data-link-type="element-sub" href="#element-attrdef-model-surfacecolor" id="ref-for-element-attrdef-model-surfacecolor③">surfacecolor</a></code> attribute, return opaque white.</p>
+     <li data-md>
+      <p>Let <var>color</var> be the result of
+<a data-link-type="dfn" href="https://drafts.csswg.org/css-color-4/#parse-a-css-color-value" id="ref-for-parse-a-css-color-value">parsing a CSS &lt;color> value</a>,
+given <var>element</var>’s <code><a data-link-type="element-sub" href="#element-attrdef-model-surfacecolor" id="ref-for-element-attrdef-model-surfacecolor④">surfacecolor</a></code> attribute value and <var>element</var> as
+the context element.</p>
+     <li data-md>
+      <p>If <var>color</var> is failure, return opaque white.</p>
+     <li data-md>
+      <p>Set <var>color</var>’s alpha component to 1, preserving its color components.</p>
+     <li data-md>
+      <p>Return <var>color</var>.</p>
+    </ol>
+   </div>
+   <p>Before a newly loaded resource is displayed or its <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-ready" id="ref-for-dom-htmlmodelelement-ready②">ready</a></code>
+promise is resolved, if it has no authored materials, the user agent MUST supply
+an opaque default material and use the <a data-link-type="dfn" href="#stored-surface-color" id="ref-for-stored-surface-color">stored surface color</a> as that material’s
+base color. Color-space conversions MUST follow
+<a href="https://drafts.csswg.org/css-color-4/#color-conversion">Converting Colors</a> in <a data-link-type="biblio" href="#biblio-css-color-4" title="CSS Color Module Level 4">[CSS-COLOR-4]</a>.
+For a resource that supplies its own materials, <code><a data-link-type="element-sub" href="#element-attrdef-model-surfacecolor" id="ref-for-element-attrdef-model-surfacecolor⑤">surfacecolor</a></code> MUST have
+no effect on those materials.</p>
+   <p>An absent, empty, or invalid value MUST use opaque white and MUST NOT cause model
+loading to fail.
+When <code><a data-link-type="element-sub" href="#element-attrdef-model-surfacecolor" id="ref-for-element-attrdef-model-surfacecolor⑥">surfacecolor</a></code> is set, changed, or removed, the user agent MUST
+<a data-link-type="dfn" href="#update-the-model-source" id="ref-for-update-the-model-source">update the model source</a> for the element with <code>forceReload</code> set to true.</p>
+   <p class="note" role="note"><span class="marker">Note:</span> Context-dependent colors, such as <a class="css" data-link-type="maybe" href="https://drafts.csswg.org/css-color-4/#valdef-color-currentcolor" id="ref-for-valdef-color-currentcolor">currentcolor</a>, are resolved when the
+  model load begins. Changes to the element’s CSS alone do not update the stored
+  surface color or reload the model.</p>
+   <div class="example" id="example-model-surfacecolor">
+    <a class="self-link" href="#example-model-surfacecolor"></a>
+
+
+    <p>This material-less model uses opaque red. The alpha component in the attribute
+value is ignored:</p>
+<pre class="highlight language-html"><c- p>&lt;</c-><c- f>model</c-> <c- e>src</c-><c- o>=</c-><c- s>"3d-assets/part.stl"</c-> <c- e>surfacecolor</c-><c- o>=</c-><c- s>"rgb(255 0 0 / 50%)"</c-><c- p>></c->
+  <c- p>&lt;</c-><c- f>img</c-> <c- e>src</c-><c- o>=</c-><c- s>"image-assets/part.png"</c-> <c- e>alt</c-><c- o>=</c-><c- s>"A replacement part"</c-><c- p>></c->
+<c- p>&lt;/</c-><c- f>model</c-><c- p>></c->
+</pre>
+   </div>
+   <h3 class="heading settled" data-level="4.10" id="width-attribute"><span class="secno">4.10. </span><span class="content"><dfn class="dfn-paneled" data-dfn-for="model" data-dfn-type="element-attr" data-export id="element-attrdef-model-width"><code>width</code></dfn> attribute</span><a class="self-link" href="#width-attribute"></a></h3>
    <p>The <code><a data-link-type="element-sub" href="#element-attrdef-model-width" id="ref-for-element-attrdef-model-width①">width</a></code> attribute, if specified, MUST have a value that is a
 <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-non-negative-integer" id="ref-for-valid-non-negative-integer①">valid non-negative integer</a>. It gives the desired horizontal dimension
-of the <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model①⑧">model</a></code> element in CSS pixels. Zero is permitted.</p>
+of the <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model②⓪">model</a></code> element in CSS pixels. Zero is permitted.</p>
    <h2 class="heading settled" data-level="5" id="source-element-integration"><span class="secno">5. </span><span class="content"><code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/embedded-content.html#the-source-element" id="ref-for-the-source-element②">source</a></code> element integration</span><a class="self-link" href="#source-element-integration"></a></h2>
-   <h3 class="heading settled" data-level="5.1" id="source-parent-model"><span class="secno">5.1. </span><span class="content">The <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/embedded-content.html#the-source-element" id="ref-for-the-source-element③">source</a></code> element’s parent is a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model①⑨">model</a></code> element</span><a class="self-link" href="#source-parent-model"></a></h3>
-   <p>The <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/embedded-content.html#the-source-element" id="ref-for-the-source-element④">source</a></code> element is permitted as a child of <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model②⓪">model</a></code>, in the position
-specified by the <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model②①">model</a></code> element’s content model. Its <code><a data-link-type="element-sub" href="https://html.spec.whatwg.org/multipage/embedded-content.html#attr-source-src" id="ref-for-attr-source-src">src</a></code> attribute
+   <h3 class="heading settled" data-level="5.1" id="source-parent-model"><span class="secno">5.1. </span><span class="content">The <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/embedded-content.html#the-source-element" id="ref-for-the-source-element③">source</a></code> element’s parent is a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model②①">model</a></code> element</span><a class="self-link" href="#source-parent-model"></a></h3>
+   <p>The <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/embedded-content.html#the-source-element" id="ref-for-the-source-element④">source</a></code> element is permitted as a child of <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model②②">model</a></code>, in the position
+specified by the <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model②③">model</a></code> element’s content model. Its <code><a data-link-type="element-sub" href="https://html.spec.whatwg.org/multipage/embedded-content.html#attr-source-src" id="ref-for-attr-source-src">src</a></code> attribute
 MUST be present and contain a <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/urls-and-fetching.html#valid-non-empty-url-potentially-surrounded-by-spaces" id="ref-for-valid-non-empty-url-potentially-surrounded-by-spaces②">valid non-empty URL potentially surrounded by spaces</a>
 identifying a model resource. The optional <code><a data-link-type="element-sub" href="https://html.spec.whatwg.org/multipage/embedded-content.html#attr-source-type" id="ref-for-attr-source-type">type</a></code> attribute MUST contain
 a <a data-link-type="dfn" href="https://mimesniff.spec.whatwg.org/#valid-mime-type" id="ref-for-valid-mime-type">valid MIME type string</a> and indicates the model format, allowing unsupported
 formats to be skipped before fetching. The optional <code><a data-link-type="element-sub" href="https://html.spec.whatwg.org/multipage/embedded-content.html#attr-source-media" id="ref-for-attr-source-media">media</a></code> attribute
 MUST contain a <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-media-query-list" id="ref-for-valid-media-query-list">valid media query list</a> and is evaluated using HTML’s
 <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#matches-the-environment" id="ref-for-matches-the-environment">matches the environment</a> definition, with the media type fixed to
-<a class="css" data-link-type="maybe" href="https://drafts.csswg.org/mediaqueries-5/#valdef-media-screen" id="ref-for-valdef-media-screen">screen</a> and media features taken from the parent <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model②②">model</a></code>’s
+<a class="css" data-link-type="maybe" href="https://drafts.csswg.org/mediaqueries-5/#valdef-media-screen" id="ref-for-valdef-media-screen">screen</a> and media features taken from the parent <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model②④">model</a></code>’s
 <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-node-document" id="ref-for-concept-node-document②">node document</a>.</p>
    <p>The <code><a data-link-type="element-sub" href="https://html.spec.whatwg.org/multipage/embedded-content.html#attr-source-srcset" id="ref-for-attr-source-srcset">srcset</a></code>, <code><a data-link-type="element-sub" href="https://html.spec.whatwg.org/multipage/embedded-content.html#attr-source-sizes" id="ref-for-attr-source-sizes">sizes</a></code>, <code><a data-link-type="element-sub" href="https://html.spec.whatwg.org/multipage/embedded-content-other.html#attr-dim-width" id="ref-for-attr-dim-width">width</a></code>, and <code><a data-link-type="element-sub" href="https://html.spec.whatwg.org/multipage/embedded-content-other.html#attr-dim-height" id="ref-for-attr-dim-height">height</a></code>
-attributes MUST NOT be specified when the parent is <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model②③">model</a></code>. They have no effect
+attributes MUST NOT be specified when the parent is <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model②⑤">model</a></code>. They have no effect
 on model source selection or the model element’s dimensions.</p>
    <p class="note" role="note"><span class="marker">Note:</span> As with <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/media.html#video" id="ref-for-video">video</a></code>, the content model permits <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/embedded-content.html#the-source-element" id="ref-for-the-source-element⑤">source</a></code> children only
 when <code><a data-link-type="element-sub" href="#element-attrdef-model-src" id="ref-for-element-attrdef-model-src⑤">src</a></code> is absent. Markup containing both is nonconforming, but
 its processing is defined: a non-empty, successfully parsed <code><a data-link-type="element-sub" href="#element-attrdef-model-src" id="ref-for-element-attrdef-model-src⑥">src</a></code>
 URL takes precedence. If that resource fails to load or decode, the element
 represents <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/dom.html#fallback-content" id="ref-for-fallback-content①">fallback content</a> without trying the <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/embedded-content.html#the-source-element" id="ref-for-the-source-element⑥">source</a></code> children.</p>
-   <p>Each <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model②④">model</a></code> element has a <dfn class="dfn-paneled" data-dfn-for="model" data-dfn-type="dfn" data-noexport id="model-selected-source-url">selected source URL</dfn>,
+   <p>Each <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model②⑥">model</a></code> element has a <dfn class="dfn-paneled" data-dfn-for="model" data-dfn-type="dfn" data-noexport id="model-selected-source-url">selected source URL</dfn>,
 initially null.</p>
    <div class="algorithm" data-algorithm="select-model-source">
-    <p>To <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="select-a-model-source">select a model source</dfn> for a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model②⑤">model</a></code> element <var>element</var>,
+    <p>To <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="select-a-model-source">select a model source</dfn> for a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model②⑦">model</a></code> element <var>element</var>,
 return a URL or null as follows:</p>
     <ol>
      <li data-md>
@@ -1365,14 +1422,16 @@ relative to <var>candidate</var>’s <a data-link-type="dfn" href="https://dom.s
     </ol>
    </div>
    <div class="algorithm" data-algorithm="update-model-source">
-    <p>To <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="update-the-model-source">update the model source</dfn> for a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model②⑥">model</a></code> element <var>element</var>:</p>
+    <p>To <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="update-the-model-source">update the model source</dfn> for a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model②⑧">model</a></code> element <var>element</var>,
+with an optional boolean <var>forceReload</var>, defaulting to false:</p>
     <ol>
      <li data-md>
       <p>Let <var>url</var> be the result of <a data-link-type="dfn" href="#select-a-model-source" id="ref-for-select-a-model-source①">select a model source</a> for <var>element</var>.</p>
      <li data-md>
       <p>If <var>url</var> and <var>element</var>’s <a data-link-type="dfn" href="#model-selected-source-url" id="ref-for-model-selected-source-url">selected source URL</a> are both null, return.</p>
      <li data-md>
-      <p>If both are URLs whose <a data-link-type="dfn" href="https://url.spec.whatwg.org/#concept-url-serializer" id="ref-for-concept-url-serializer">serializations</a> are identical, return.</p>
+      <p>If <var>forceReload</var> is false and both are URLs whose
+<a data-link-type="dfn" href="https://url.spec.whatwg.org/#concept-url-serializer" id="ref-for-concept-url-serializer">serializations</a> are identical, return.</p>
      <li data-md>
       <p>Abort any pending model fetch and decoding operations for <var>element</var> and
 discard its previous model content, stored bounds, and animation playback state.
@@ -1384,10 +1443,13 @@ Any completion of an aborted load MUST be ignored.</p>
 <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-boundingboxextents" id="ref-for-dom-htmlmodelelement-boundingboxextents">boundingBoxExtents</a></code> to separate new <code class="idl"><a data-link-type="idl" href="https://drafts.csswg.org/geometry-1/#dompointreadonly" id="ref-for-dompointreadonly②">DOMPointReadOnly</a></code>
 objects with X, Y, and Z components set to zero and W set to one.</p>
      <li data-md>
-      <p>Reject <var>element</var>’s unsettled <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-ready" id="ref-for-dom-htmlmodelelement-ready②">ready</a></code> promise, if any,
+      <p>Reject <var>element</var>’s unsettled <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-ready" id="ref-for-dom-htmlmodelelement-ready③">ready</a></code> promise, if any,
 with an <code class="idl"><a data-link-type="idl" href="https://webidl.spec.whatwg.org/#aborterror" id="ref-for-aborterror">AbortError</a></code> exception, and replace it with <a data-link-type="dfn" href="https://webidl.spec.whatwg.org/#a-new-promise" id="ref-for-a-new-promise">a new promise</a>.</p>
      <li data-md>
       <p>Set <var>element</var>’s <a data-link-type="dfn" href="#model-selected-source-url" id="ref-for-model-selected-source-url①">selected source URL</a> to <var>url</var>.</p>
+     <li data-md>
+      <p>Set <var>element</var>’s <a data-link-type="dfn" href="#stored-surface-color" id="ref-for-stored-surface-color①">stored surface color</a> to the result of
+<a data-link-type="dfn" href="#determine-a-model-surface-color" id="ref-for-determine-a-model-surface-color">determine a model surface color</a> for <var>element</var>.</p>
      <li data-md>
       <p>If <var>url</var> is null, <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#queue-an-element-task" id="ref-for-queue-an-element-task">queue an element task</a> on the
 <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#dom-manipulation-task-source" id="ref-for-dom-manipulation-task-source">DOM manipulation task source</a> given <var>element</var> to <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-event-fire" id="ref-for-concept-event-fire">fire an event</a>
@@ -1412,18 +1474,18 @@ formats to be skipped before fetching.</p>
 runs. Changes in the environment alone do not trigger source selection. Unlike
 <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/media.html#audio" id="ref-for-audio">audio</a></code> and <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/media.html#video" id="ref-for-video①">video</a></code>, changing an existing <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/embedded-content.html#the-source-element" id="ref-for-the-source-element①③">source</a></code>’s attributes can change
 the selected model resource.</p>
-   <p>When a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model②⑦">model</a></code> element is created, or its <code><a data-link-type="element-sub" href="#element-attrdef-model-src" id="ref-for-element-attrdef-model-src⑦">src</a></code> attribute is set,
-changed, or removed, the user agent MUST <a data-link-type="dfn" href="#update-the-model-source" id="ref-for-update-the-model-source">update the model source</a> for it.</p>
+   <p>When a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model②⑨">model</a></code> element is created, or its <code><a data-link-type="element-sub" href="#element-attrdef-model-src" id="ref-for-element-attrdef-model-src⑦">src</a></code> attribute is set,
+changed, or removed, the user agent MUST <a data-link-type="dfn" href="#update-the-model-source" id="ref-for-update-the-model-source①">update the model source</a> for it.</p>
    <p>As additional <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-element-attributes-change-ext" id="ref-for-concept-element-attributes-change-ext">attribute change steps</a> for <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/embedded-content.html#the-source-element" id="ref-for-the-source-element①④">source</a></code>, setting, changing,
 or removing its <code><a data-link-type="element-sub" href="https://html.spec.whatwg.org/multipage/embedded-content.html#attr-source-src" id="ref-for-attr-source-src①">src</a></code>, <code><a data-link-type="element-sub" href="https://html.spec.whatwg.org/multipage/embedded-content.html#attr-source-type" id="ref-for-attr-source-type④">type</a></code>, or <code><a data-link-type="element-sub" href="https://html.spec.whatwg.org/multipage/embedded-content.html#attr-source-media" id="ref-for-attr-source-media②">media</a></code> attribute
-MUST <a data-link-type="dfn" href="#update-the-model-source" id="ref-for-update-the-model-source①">update the model source</a> for its parent if the parent is <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model②⑧">model</a></code>.</p>
+MUST <a data-link-type="dfn" href="#update-the-model-source" id="ref-for-update-the-model-source②">update the model source</a> for its parent if the parent is <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model③⓪">model</a></code>.</p>
    <div class="algorithm" data-algorithm="model-source-insertion-steps">
     <p>The <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/embedded-content.html#the-source-element" id="ref-for-the-source-element①⑤">source</a></code> <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/embedded-content.html#the-source-element:html-element-insertion-steps" id="ref-for-the-source-element:html-element-insertion-steps">HTML element insertion steps</a>,
 given <var>insertedNode</var>, are extended with the following additional step:</p>
     <ol>
      <li data-md>
-      <p>If <var>insertedNode</var>’s parent is a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model②⑨">model</a></code> element,
-<a data-link-type="dfn" href="#update-the-model-source" id="ref-for-update-the-model-source②">update the model source</a> for that parent.</p>
+      <p>If <var>insertedNode</var>’s parent is a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model③①">model</a></code> element,
+<a data-link-type="dfn" href="#update-the-model-source" id="ref-for-update-the-model-source③">update the model source</a> for that parent.</p>
     </ol>
    </div>
    <div class="algorithm" data-algorithm="model-source-removing-steps">
@@ -1432,8 +1494,8 @@ given <var>removedNode</var> and <var>oldAncestor</var>,
 are extended with the following additional step:</p>
     <ol>
      <li data-md>
-      <p>If <var>removedNode</var>’s parent is null and <var>oldAncestor</var> is a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model③⓪">model</a></code> element,
-<a data-link-type="dfn" href="#update-the-model-source" id="ref-for-update-the-model-source③">update the model source</a> for <var>oldAncestor</var>.</p>
+      <p>If <var>removedNode</var>’s parent is null and <var>oldAncestor</var> is a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model③②">model</a></code> element,
+<a data-link-type="dfn" href="#update-the-model-source" id="ref-for-update-the-model-source④">update the model source</a> for <var>oldAncestor</var>.</p>
     </ol>
    </div>
    <div class="algorithm" data-algorithm="model-source-moving-steps">
@@ -1444,11 +1506,11 @@ are extended with the following additional steps:</p>
      <li data-md>
       <p>If <var>movedNode</var> is not <var>subtreeRoot</var>, return.</p>
      <li data-md>
-      <p>If <var>oldAncestor</var> is a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model③①">model</a></code> element,
-<a data-link-type="dfn" href="#update-the-model-source" id="ref-for-update-the-model-source④">update the model source</a> for <var>oldAncestor</var>.</p>
+      <p>If <var>oldAncestor</var> is a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model③③">model</a></code> element,
+<a data-link-type="dfn" href="#update-the-model-source" id="ref-for-update-the-model-source⑤">update the model source</a> for <var>oldAncestor</var>.</p>
      <li data-md>
-      <p>If <var>movedNode</var>’s parent is a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model③②">model</a></code> element other than <var>oldAncestor</var>,
-<a data-link-type="dfn" href="#update-the-model-source" id="ref-for-update-the-model-source⑤">update the model source</a> for that parent.</p>
+      <p>If <var>movedNode</var>’s parent is a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model③④">model</a></code> element other than <var>oldAncestor</var>,
+<a data-link-type="dfn" href="#update-the-model-source" id="ref-for-update-the-model-source⑥">update the model source</a> for that parent.</p>
     </ol>
    </div>
    <h2 class="heading settled" data-level="6" id="interaction"><span class="secno">6. </span><span class="content">Interaction</span><a class="self-link" href="#interaction"></a></h2>
@@ -1498,7 +1560,7 @@ an appropriate map.</p>
    <p>The <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-environmentmaprotation" id="ref-for-dom-htmlmodelelement-environmentmaprotation">environmentMapRotation</a></code> attribute controls the orientation
 of the environment map used for image-based lighting, including a map provided
 by the user agent. It is exposed only as an IDL attribute.</p>
-   <p>Each <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model③③">model</a></code> element has a <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="stored-environment-map-rotation">stored environment map rotation</dfn>,
+   <p>Each <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model③⑤">model</a></code> element has a <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="stored-environment-map-rotation">stored environment map rotation</dfn>,
 initially a <code class="idl"><a data-link-type="idl" href="https://drafts.csswg.org/geometry-1/#dommatrixreadonly" id="ref-for-dommatrixreadonly②">DOMMatrixReadOnly</a></code> representing the identity matrix with
 <code class="idl"><a data-link-type="idl" href="https://drafts.csswg.org/geometry-1/#dom-dommatrixreadonly-is2d" id="ref-for-dom-dommatrixreadonly-is2d">is2D</a></code> set to false.</p>
    <p>An unrotated equirectangular map MUST map the top of the image to the negative Y
@@ -1538,7 +1600,7 @@ MUST NOT replace a non-rotation transform with a rotation approximation.</p>
     <p>The <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-environmentmaprotation" id="ref-for-dom-htmlmodelelement-environmentmaprotation②">environmentMapRotation</a></code> setter steps, given <var>value</var>, are:</p>
     <ol>
      <li data-md>
-      <p>Let <var>element</var> be this <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model③④">model</a></code> element.</p>
+      <p>Let <var>element</var> be this <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model③⑥">model</a></code> element.</p>
      <li data-md>
       <p>Let <var>matrix</var> be a copy of <var>value</var>’s 16 matrix components.</p>
      <li data-md>
@@ -1575,7 +1637,7 @@ model<c- p>.</c->environmentMapRotation <c- o>=</c-> <c- ow>new</c-> DOMMatrix<c
 to its <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform③">entityTransform</a></code> property, a <code class="idl"><a data-link-type="idl" href="https://drafts.csswg.org/geometry-1/#dommatrixreadonly" id="ref-for-dommatrixreadonly⑤">DOMMatrixReadOnly</a></code> that can be
 composed using that object’s existing API.</p>
    <p>The point and matrix interfaces and their operations are defined in <a data-link-type="biblio" href="#biblio-geometry-1" title="Geometry Interfaces Module Level 1">[GEOMETRY-1]</a>.</p>
-   <p>Each <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model③⑤">model</a></code> element has a <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="stored-entity-transform">stored entity transform</dfn>, initially
+   <p>Each <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model③⑦">model</a></code> element has a <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="stored-entity-transform">stored entity transform</dfn>, initially
 a <code class="idl"><a data-link-type="idl" href="https://drafts.csswg.org/geometry-1/#dommatrixreadonly" id="ref-for-dommatrixreadonly⑥">DOMMatrixReadOnly</a></code> representing the identity matrix with
 <code class="idl"><a data-link-type="idl" href="https://drafts.csswg.org/geometry-1/#dom-dommatrixreadonly-is2d" id="ref-for-dom-dommatrixreadonly-is2d②">is2D</a></code> set to false.</p>
    <p>For the setter steps below, an element’s <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="model-renderer">model renderer</dfn> is the
@@ -1583,7 +1645,7 @@ user agent’s internal instance that manages loading and rendering the element�
 model, or retained rendering state used while rendering is suspended. It is null
 until such an instance is created, and becomes null when that instance and its
 retained state are discarded. A renderer can exist before
-<code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-ready" id="ref-for-dom-htmlmodelelement-ready③">ready</a></code> resolves; its existence does not require the model to
+<code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-ready" id="ref-for-dom-htmlmodelelement-ready④">ready</a></code> resolves; its existence does not require the model to
 be visible.</p>
    <p>Updates to the <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform④">entityTransform</a></code> SHOULD be reflected on the next rendered frame.</p>
    <div class="algorithm" data-algorithm="get-model-entity-transform">
@@ -1607,7 +1669,7 @@ that discards non-uniform scaling, shear, or perspective.</p>
     <p>The <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform⑦">entityTransform</a></code> setter steps, given <var>value</var>, are:</p>
     <ol>
      <li data-md>
-      <p>Let <var>element</var> be this <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model③⑥">model</a></code> element.</p>
+      <p>Let <var>element</var> be this <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model③⑧">model</a></code> element.</p>
      <li data-md>
       <p>If <var>element</var> is in <code>orbit</code> mode, throw an <code class="idl"><a data-link-type="idl" href="https://webidl.spec.whatwg.org/#invalidstateerror" id="ref-for-invalidstateerror">InvalidStateError</a></code> exception.</p>
      <li data-md>
@@ -1630,7 +1692,7 @@ to use its previous transform.</p>
 the user agent’s fitting algorithms from producing a zero scale when an element
 has a zero-sized viewport, as specified below.</p>
    <div class="algorithm" data-algorithm="update-model-entity-transform">
-    <p>To <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="update-the-model-entity-transform">update the model entity transform</dfn> for a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model③⑦">model</a></code> element
+    <p>To <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="update-the-model-entity-transform">update the model entity transform</dfn> for a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model③⑨">model</a></code> element
 <var>element</var>, given a matrix <var>matrix</var>:</p>
     <ol>
      <li data-md>
@@ -1931,7 +1993,7 @@ within the viewport at any orientation.</p>
    </div>
    <h3 class="heading settled" data-level="8.3" id="embedded-content"><span class="secno">8.3. </span><span class="content">Embedded content</span><a class="self-link" href="#embedded-content"></a></h3>
    <h4 class="heading settled" data-level="8.3.1" id="model-replaced-element-sizing"><span class="secno">8.3.1. </span><span class="content">Replaced-element sizing</span><a class="self-link" href="#model-replaced-element-sizing"></a></h4>
-   <p>For CSS layout, a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model③⑧">model</a></code> element MUST be treated as a <a data-link-type="dfn" href="https://drafts.csswg.org/css-display-3/#replaced-element" id="ref-for-replaced-element">replaced element</a>
+   <p>For CSS layout, a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④⓪">model</a></code> element MUST be treated as a <a data-link-type="dfn" href="https://drafts.csswg.org/css-display-3/#replaced-element" id="ref-for-replaced-element">replaced element</a>
 unless it represents <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/dom.html#fallback-content" id="ref-for-fallback-content②">fallback content</a>. When it represents fallback content,
 it MUST be treated as an ordinary element, following
 <a href="https://html.spec.whatwg.org/multipage/rendering.html#embedded-content-rendering-rules">HTML’s embedded-content rendering rules</a>
@@ -1946,7 +2008,7 @@ CSS dimension properties and to <span class="css">aspect-ratio</span> according 
 <a href="https://html.spec.whatwg.org/multipage/rendering.html#dimRendering">HTML’s dimension-attribute rendering rules</a>
 for <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/media.html#video" id="ref-for-video④">video</a></code>.</p>
    <div class="algorithm" data-algorithm="determine-model-natural-dimensions">
-    <p>To <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="determine-model-natural-dimensions">determine model natural dimensions</dfn> for a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model③⑨">model</a></code> element
+    <p>To <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="determine-model-natural-dimensions">determine model natural dimensions</dfn> for a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④①">model</a></code> element
 <var>element</var>:</p>
     <ol>
      <li data-md>
@@ -1959,15 +2021,15 @@ for <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipa
    <p>The user agent MUST use <a data-link-type="dfn" href="#determine-model-natural-dimensions" id="ref-for-determine-model-natural-dimensions">determine model natural dimensions</a> when sizing the
 replaced element. Model geometry, model-space bounds, and
 <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform①⑧">entityTransform</a></code> MUST NOT supply natural CSS dimensions.</p>
-   <p>Whether a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④⓪">model</a></code> element is <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/media.html#expose-a-user-interface-to-the-user" id="ref-for-expose-a-user-interface-to-the-user">exposing a user interface</a> is not expected to affect the size
+   <p>Whether a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④②">model</a></code> element is <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/media.html#expose-a-user-interface-to-the-user" id="ref-for-expose-a-user-interface-to-the-user">exposing a user interface</a> is not expected to affect the size
 of the rendering; controls are expected to be overlaid above the page content without
 causing any layout changes, and may disappear when the user does not need them.</p>
    <h4 class="heading settled" data-level="8.3.2" id="model-poster-display"><span class="secno">8.3.2. </span><span class="content">Poster display</span><a class="self-link" href="#model-poster-display"></a></h4>
    <p>For poster display, <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="model-content-is-available">model content is available</dfn> when the selected
 model resource is loaded, processed, and ready to display, the condition used to
-resolve <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-ready" id="ref-for-dom-htmlmodelelement-ready④">ready</a></code>. Beginning to load a new model resource makes
+resolve <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-ready" id="ref-for-dom-htmlmodelelement-ready⑤">ready</a></code>. Beginning to load a new model resource makes
 the previous resource unavailable for the purposes of these display rules.</p>
-   <p>A <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④①">model</a></code> element MUST represent the content given by the first matching
+   <p>A <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④③">model</a></code> element MUST represent the content given by the first matching
 condition below:</p>
    <ol>
     <li data-md>
@@ -1995,10 +2057,10 @@ failure of a previous load MUST NOT prevent the new load’s poster from display
    <p>Pausing, seeking, looping, or resetting a model’s animation MUST NOT, by itself,
 cause the poster to be displayed again. A paused model MUST continue to display
 its current pose.</p>
-   <p>When a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④②">model</a></code> element represents its <a data-link-type="dfn" href="#model-poster-frame" id="ref-for-model-poster-frame⑥">poster frame</a>, the image is
+   <p>When a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④④">model</a></code> element represents its <a data-link-type="dfn" href="#model-poster-frame" id="ref-for-model-poster-frame⑥">poster frame</a>, the image is
 expected to be rendered at the largest size that maintains its aspect ratio
-without being taller or wider than the <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④③">model</a></code> element itself, and is expected
-to be centered in the <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④④">model</a></code> element. The poster MUST NOT affect the model’s
+without being taller or wider than the <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④⑤">model</a></code> element itself, and is expected
+to be centered in the <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④⑥">model</a></code> element. The poster MUST NOT affect the model’s
 bounding box or <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-entitytransform" id="ref-for-dom-htmlmodelelement-entitytransform①⑨">entityTransform</a></code>.</p>
    <p class="note" role="note"><span class="marker">Note:</span> The poster is a loading preview, whereas fallback content is an alternative
   when the model cannot be displayed. A poster failure does not constitute a model
@@ -2009,22 +2071,22 @@ bounding box or <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelel
    <h2 class="heading settled" data-level="9" id="events"><span class="secno">9. </span><span class="content">Events</span><a class="self-link" href="#events"></a></h2>
    <p>The <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-environmentmapready" id="ref-for-dom-htmlmodelelement-environmentmapready①">environmentMapReady</a></code> <code class="idl"><a data-link-type="idl" href="https://webidl.spec.whatwg.org/#idl-promise" id="ref-for-idl-promise②">Promise</a></code> resolves when an environment map
 resource has been loaded, or is rejected if the resource is unable to be loaded.</p>
-   <p>The <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④⑤">model</a></code> element emits a <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-ready" id="ref-for-dom-htmlmodelelement-ready⑤">ready</a></code> <code class="idl"><a data-link-type="idl" href="https://webidl.spec.whatwg.org/#idl-promise" id="ref-for-idl-promise③">Promise</a></code> when the model is
+   <p>The <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④⑦">model</a></code> element emits a <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-ready" id="ref-for-dom-htmlmodelelement-ready⑥">ready</a></code> <code class="idl"><a data-link-type="idl" href="https://webidl.spec.whatwg.org/#idl-promise" id="ref-for-idl-promise③">Promise</a></code> when the model is
 processed and ready to display. The <code class="idl"><a data-link-type="idl" href="https://webidl.spec.whatwg.org/#idl-promise" id="ref-for-idl-promise④">Promise</a></code> is rejected if the model source cannot be loaded.</p>
    <h2 class="heading settled" data-level="10" id="formats"><span class="secno">10. </span><span class="content">Formats</span><a class="self-link" href="#formats"></a></h2>
-   <p class="issue" id="issue-677ed2d3"><a class="self-link" href="#issue-677ed2d3"></a> <span id="issue-18"></span> Need to investigate what formats are suitable for <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④⑥">model</a></code>. We might need some kind
+   <p class="issue" id="issue-677ed2d3"><a class="self-link" href="#issue-677ed2d3"></a> <span id="issue-18"></span> Need to investigate what formats are suitable for <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④⑧">model</a></code>. We might need some kind
   of evaluation matrix. Model can support multiple formats out of the box, but it might be good to
   evaluate what is best of users and developers and why. <a href="https://github.com/immersive-web/model-element/issues/18">GitHub issue #18: Which formats?</a>.</p>
    <h2 class="heading settled" data-level="11" id="html-integrations"><span class="secno">11. </span><span class="content">HTML Integrations</span><a class="self-link" href="#html-integrations"></a></h2>
    <p>Additional integrations into HTML:</p>
    <p>For the purposes of <a href="https://html.spec.whatwg.org/multipage/syntax.html#optional-tags">HTML’s optional-tag rules</a>,
-<code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④⑦">model</a></code> is added to the list of parent elements for which a <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-p-element" id="ref-for-the-p-element">p</a></code>
+<code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④⑨">model</a></code> is added to the list of parent elements for which a <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-p-element" id="ref-for-the-p-element">p</a></code>
 element’s end tag MUST NOT be omitted solely because there is no more
 content in the parent element.</p>
    <p class="note" role="note"><span class="marker">Note:</span> This matches the rule for <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/media.html#audio" id="ref-for-audio①">audio</a></code> and <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/media.html#video" id="ref-for-video⑤">video</a></code>. Omission before a
-following element remains governed by HTML’s existing rules. A <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④⑧">model</a></code>
+following element remains governed by HTML’s existing rules. A <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑤⓪">model</a></code>
 start tag does not implicitly close an enclosing <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-p-element" id="ref-for-the-p-element①">p</a></code> element.</p>
-   <p class="note" role="note"><span class="marker">Note:</span> Because <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model④⑨">model</a></code> is <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/dom.html#flow-content-2" id="ref-for-flow-content-2①">flow content</a>, it is permitted as a child
+   <p class="note" role="note"><span class="marker">Note:</span> Because <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑤①">model</a></code> is <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/dom.html#flow-content-2" id="ref-for-flow-content-2①">flow content</a>, it is permitted as a child
 of <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-figure-element" id="ref-for-the-figure-element">figure</a></code> by <a href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-figure-element" id="2a275e9b0">HTML’s existing content model</a>.
 An optional <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-figcaption-element" id="ref-for-the-figcaption-element">figcaption</a></code>, placed as the <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-figure-element" id="ref-for-the-figure-element①">figure</a></code>’s first or last
 child, provides a caption for the figure.</p>
@@ -2045,13 +2107,13 @@ child, provides a caption for the figure.</p>
    <p class="issue" id="issue-14305f1c"><a class="self-link" href="#issue-14305f1c"></a> <span id="issue-30"></span> Need to specify Integration with <a href="https://html.spec.whatwg.org/multipage/links.html#link-type-preload">preload</a> link
   relationships. <a href="https://github.com/immersive-web/model-element/issues/30">GitHub issue #30: Integration with <code>preload</code></a>.</p>
    <h3 class="heading settled" data-level="11.2" id="integrations-with-source-element"><span class="secno">11.2. </span><span class="content">Integrations with <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/embedded-content.html#the-source-element" id="ref-for-the-source-element①⑧">source</a></code> element</span><a class="self-link" href="#integrations-with-source-element"></a></h3>
-   <p>The attributes and mutation hooks for <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/embedded-content.html#the-source-element" id="ref-for-the-source-element①⑨">source</a></code> children of <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑤⓪">model</a></code>
+   <p>The attributes and mutation hooks for <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/embedded-content.html#the-source-element" id="ref-for-the-source-element①⑨">source</a></code> children of <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑤②">model</a></code>
 are defined in <a href="#source-parent-model">§ 5.1 The source element’s parent is a model element</a>. Other uses of <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/embedded-content.html#the-source-element" id="ref-for-the-source-element②⓪">source</a></code> retain
 their behavior defined in <a data-link-type="biblio" href="#biblio-html" title="HTML Standard">[HTML]</a>.</p>
    <h2 class="heading settled" data-level="12" id="css-integrations"><span class="secno">12. </span><span class="content">CSS integrations</span><a class="self-link" href="#css-integrations"></a></h2>
    <h3 class="heading settled" data-level="12.1" id="fullscreen-presentation-state"><span class="secno">12.1. </span><span class="content">Fullscreen Presentation State: the <a class="css" data-link-type="maybe" href="https://fullscreen.spec.whatwg.org/#css-pc-fullscreen" id="ref-for-css-pc-fullscreen">:fullscreen</a> pseudo-class</span><a class="self-link" href="#fullscreen-presentation-state"></a></h3>
    <h2 class="heading settled" data-level="13" id="fullscreen-integration"><span class="secno">13. </span><span class="content">Fullscreen integration</span><a class="self-link" href="#fullscreen-integration"></a></h2>
-   <p>Fullscreen presentation of <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑤①">model</a></code> is governed by <a data-link-type="biblio" href="#biblio-fullscreen" title="Fullscreen API Standard">[FULLSCREEN]</a>. Changes to
+   <p>Fullscreen presentation of <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑤③">model</a></code> is governed by <a data-link-type="biblio" href="#biblio-fullscreen" title="Fullscreen API Standard">[FULLSCREEN]</a>. Changes to
 its <a data-link-type="dfn" href="https://drafts.csswg.org/css-box-3/#content-box" id="ref-for-content-box②">content box</a> dimensions on entering or leaving fullscreen MUST be handled
 according to <a href="#automatic-fitting">§ 8.2.4 Automatic fitting after resize</a>.</p>
    <h2 class="heading settled" data-level="14" id="privacy-considerations"><span class="secno">14. </span><span class="content">Privacy considerations</span><a class="self-link" href="#privacy-considerations"></a></h2>
@@ -2064,31 +2126,31 @@ according to <a href="#automatic-fitting">§ 8.2.4 Automatic fitting after res
    <h2 class="heading settled" data-level="15" id="security-considerations"><span class="secno">15. </span><span class="content">Security considerations</span><a class="self-link" href="#security-considerations"></a></h2>
    <h3 class="heading settled" data-level="15.1" id="model-secure-contexts"><span class="secno">15.1. </span><span class="content">Secure contexts</span><a class="self-link" href="#model-secure-contexts"></a></h3>
    <p>For the secure-context checks in this section,
-<dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="model-resource-loading-is-permitted">model resource loading is permitted</dfn> for a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑤②">model</a></code> element
+<dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="model-resource-loading-is-permitted">model resource loading is permitted</dfn> for a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑤④">model</a></code> element
 if and only if its <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-node-document" id="ref-for-concept-node-document⑤">node document</a>’s
 <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#relevant-settings-object" id="ref-for-relevant-settings-object">relevant settings object</a> is a <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#secure-context" id="ref-for-secure-context①">secure context</a>.
 The user agent MUST use the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#secure-context" id="ref-for-secure-context②">secure context</a> definition in
 <a data-link-type="biblio" href="#biblio-html" title="HTML Standard">[HTML]</a> to evaluate this condition.</p>
    <p>User agents MUST NOT fetch, decode, or render 3D model resources or author-provided
-environment maps for a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑤③">model</a></code> element unless <a data-link-type="dfn" href="#model-resource-loading-is-permitted" id="ref-for-model-resource-loading-is-permitted①">model resource loading is permitted</a>
+environment maps for a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑤⑤">model</a></code> element unless <a data-link-type="dfn" href="#model-resource-loading-is-permitted" id="ref-for-model-resource-loading-is-permitted①">model resource loading is permitted</a>
 for that element.</p>
-   <p>Before starting a model or environment-map load for a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑤④">model</a></code> element, the user
+   <p>Before starting a model or environment-map load for a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑤⑥">model</a></code> element, the user
 agent MUST check whether <a data-link-type="dfn" href="#model-resource-loading-is-permitted" id="ref-for-model-resource-loading-is-permitted②">model resource loading is permitted</a> for that element.
 If it is not, the user agent MUST NOT start the load and MUST
 <a data-link-type="dfn" href="#block-model-resource-loading" id="ref-for-block-model-resource-loading">block model resource loading</a> for the element.</p>
    <div class="algorithm" data-algorithm="model-adopting-steps">
-    <p>The <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-node-adopt-ext" id="ref-for-concept-node-adopt-ext">adopting steps</a> for a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑤⑤">model</a></code> element, given <var>node</var> and
+    <p>The <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-node-adopt-ext" id="ref-for-concept-node-adopt-ext">adopting steps</a> for a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑤⑦">model</a></code> element, given <var>node</var> and
 <var>oldDocument</var>, are:</p>
     <ol>
      <li data-md>
       <p>If <a data-link-type="dfn" href="#model-resource-loading-is-permitted" id="ref-for-model-resource-loading-is-permitted③">model resource loading is permitted</a> is false for <var>node</var>,
 <a data-link-type="dfn" href="#block-model-resource-loading" id="ref-for-block-model-resource-loading①">block model resource loading</a> for <var>node</var>.</p>
      <li data-md>
-      <p>Otherwise, <a data-link-type="dfn" href="#update-the-model-source" id="ref-for-update-the-model-source⑥">update the model source</a> for <var>node</var>.</p>
+      <p>Otherwise, <a data-link-type="dfn" href="#update-the-model-source" id="ref-for-update-the-model-source⑦">update the model source</a> for <var>node</var>.</p>
     </ol>
    </div>
    <div class="algorithm" data-algorithm="block-model-resource-loading">
-    <p>To <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="block-model-resource-loading">block model resource loading</dfn> for a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑤⑥">model</a></code> element
+    <p>To <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="block-model-resource-loading">block model resource loading</dfn> for a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑤⑧">model</a></code> element
 <var>element</var>, the user agent MUST run the following steps:</p>
     <ol>
      <li data-md>
@@ -2100,7 +2162,7 @@ previously loaded content.</p>
      <li data-md>
       <p>Set <var>element</var>’s <a data-link-type="dfn" href="#model-selected-source-url" id="ref-for-model-selected-source-url②">selected source URL</a> to null.</p>
      <li data-md>
-      <p>Reject any unsettled <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-ready" id="ref-for-dom-htmlmodelelement-ready⑥">ready</a></code> and
+      <p>Reject any unsettled <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-ready" id="ref-for-dom-htmlmodelelement-ready⑦">ready</a></code> and
 <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-environmentmapready" id="ref-for-dom-htmlmodelelement-environmentmapready②">environmentMapReady</a></code> promises of <var>element</var>, if they
 exist, with a <code class="idl"><a data-link-type="idl" href="https://webidl.spec.whatwg.org/#securityerror" id="ref-for-securityerror">SecurityError</a></code> exception.</p>
      <li data-md>
@@ -2151,7 +2213,7 @@ using <a data-link-type="dfn" href="https://fetch.spec.whatwg.org/#concept-fetch
 <a data-link-type="dfn" href="#configure-a-model-request" id="ref-for-configure-a-model-request①">configure a model request</a> given the request and the element.</p>
    <div class="algorithm" data-algorithm="configure-model-request">
     <p>To <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="configure-a-model-request">configure a model request</dfn>, given a <a data-link-type="dfn" href="https://fetch.spec.whatwg.org/#concept-request" id="ref-for-concept-request①">request</a> <var>request</var>
-and a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑤⑦">model</a></code> element <var>element</var>:</p>
+and a <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑤⑨">model</a></code> element <var>element</var>:</p>
     <ol>
      <li data-md>
       <p>Set <var>request</var>’s <a data-link-type="dfn" href="https://fetch.spec.whatwg.org/#concept-request-client" id="ref-for-concept-request-client">client</a> to <var>element</var>’s <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-node-document" id="ref-for-concept-node-document⑥">node document</a>’s
@@ -2186,7 +2248,7 @@ algorithm, <code>"model"</code> MUST be handled together with <code>"audio"</cod
 the existing <code>"image"</code> destination and <a data-link-type="dfn" href="https://w3c.github.io/webappsec-csp/#img-src" id="ref-for-img-src">img-src</a> mapping.</p>
    <h4 class="heading settled" data-level="15.4.1" id="model-fetch-failures"><span class="secno">15.4.1. </span><span class="content">Fetch failures</span><a class="self-link" href="#model-fetch-failures"></a></h4>
    <p>A model or environment-map load that encounters a <a data-link-type="dfn" href="https://fetch.spec.whatwg.org/#concept-network-error" id="ref-for-concept-network-error">network error</a> from Fetch
-MUST reject its own unsettled <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-ready" id="ref-for-dom-htmlmodelelement-ready⑦">ready</a></code> or
+MUST reject its own unsettled <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-ready" id="ref-for-dom-htmlmodelelement-ready⑧">ready</a></code> or
 <code class="idl"><a data-link-type="idl" href="#dom-htmlmodelelement-environmentmapready" id="ref-for-dom-htmlmodelelement-environmentmapready③">environmentMapReady</a></code> promise, respectively, with a
 <code class="idl"><a data-link-type="idl" href="https://webidl.spec.whatwg.org/#exceptiondef-typeerror" id="ref-for-exceptiondef-typeerror">TypeError</a></code> exception. Model failures follow <a href="#model-poster-display">§ 8.3.2 Poster display</a>;
 poster failures follow <a data-link-type="dfn" href="#determine-a-model-poster-frame" id="ref-for-determine-a-model-poster-frame①">determine a model poster frame</a>. A failure MUST affect
@@ -2195,7 +2257,7 @@ only the load that initiated the request.</p>
    <p class="issue" id="issue-e67919df"><a class="self-link" href="#issue-e67919df"></a> <span id="issue-17"></span> Need to describe that each format will come with its own security considerations (and link to
   the appropriate security considerations in their respective specs). <a href="https://github.com/immersive-web/model-element/issues/17">GitHub issue #17: Format security concerns</a>.</p>
    <h2 class="heading settled" data-level="16" id="accessibility"><span class="secno">16. </span><span class="content">Accessibility</span><a class="self-link" href="#accessibility"></a></h2>
-   <p class="issue" id="issue-34dc67ff"><a class="self-link" href="#issue-34dc67ff"></a> <span id="issue-50"></span> We need to figure out how to make <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑤⑧">model</a></code> accessible on a number of
+   <p class="issue" id="issue-34dc67ff"><a class="self-link" href="#issue-34dc67ff"></a> <span id="issue-50"></span> We need to figure out how to make <code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑥⓪">model</a></code> accessible on a number of
   different fronts:
   • Visual: describe what is being presented over time.
   • Interaction:
@@ -2219,7 +2281,7 @@ only the load that initiated the request.</p>
    <dl>
     <dt data-md>HTML element
     <dd data-md>
-     <p><code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑤⑨">model</a></code></p>
+     <p><code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑥①">model</a></code></p>
     <dt data-md>Implicit ARIA semantics
     <dd data-md>
      <p>TBD</p>
@@ -2229,7 +2291,7 @@ only the load that initiated the request.</p>
    </dl>
    <h3 class="heading settled" data-level="16.3" id="accessibility-for-implementers"><span class="secno">16.3. </span><span class="content">For implementers</span><a class="self-link" href="#accessibility-for-implementers"></a></h3>
    <p class="note" role="note"><span class="marker">Note:</span> This section would eventually move to <a data-link-type="biblio" href="#biblio-html-aam-10" title="HTML Accessibility API Mappings 1.0">[HTML-AAM-1.0]</a>.</p>
-   <p><code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑥⓪">model</a></code></p>
+   <p><code><a data-link-type="element" href="#elementdef-model" id="ref-for-elementdef-model⑥②">model</a></code></p>
    <dl>
     <dt data-md><a data-link-type="biblio" href="#biblio-wai-aria-12" title="Accessible Rich Internet Applications (WAI-ARIA) 1.2">[wai-aria-1.2]</a>
     <dd data-md>
@@ -2432,6 +2494,7 @@ only the load that initiated the request.</p>
      <li><a href="#element-attrdef-model-crossorigin">crossorigin</a><span>, in § 4.4</span>
      <li><a href="#css-derived-meter">CSS-derived meter</a><span>, in § 8.2.2</span>
      <li><a href="#determine-a-model-poster-frame">determine a model poster frame</a><span>, in § 4.7</span>
+     <li><a href="#determine-a-model-surface-color">determine a model surface color</a><span>, in § 4.9</span>
      <li><a href="#determine-model-natural-dimensions">determine model natural dimensions</a><span>, in § 8.3.1</span>
      <li><a href="#element-space">element space</a><span>, in § 8.2.2</span>
      <li><a href="#dom-htmlmodelelement-entitytransform">entityTransform</a><span>, in § 4</span>
@@ -2485,13 +2548,16 @@ only the load that initiated the request.</p>
      <li><a href="#element-attrdef-model-stagemode">stagemode</a><span>, in § 4.2</span>
      <li><a href="#stored-entity-transform">stored entity transform</a><span>, in § 8.2</span>
      <li><a href="#stored-environment-map-rotation">stored environment map rotation</a><span>, in § 8.1.1</span>
+     <li><a href="#stored-surface-color">stored surface color</a><span>, in § 4.9</span>
+     <li><a href="#dom-htmlmodelelement-surfacecolor">surfaceColor</a><span>, in § 4</span>
+     <li><a href="#element-attrdef-model-surfacecolor">surfacecolor</a><span>, in § 4.9</span>
      <li><a href="#update-the-model-entity-transform">update the model entity transform</a><span>, in § 8.2.1</span>
      <li><a href="#update-the-model-source">update the model source</a><span>, in § 5.1</span>
      <li>
       width
       <ul>
        <li><a href="#dom-htmlmodelelement-width">attribute for HTMLModelElement</a><span>, in § 4</span>
-       <li><a href="#element-attrdef-model-width">element-attr for model</a><span>, in § 4.9</span>
+       <li><a href="#element-attrdef-model-width">element-attr for model</a><span>, in § 4.10</span>
       </ul>
     </ul>
     <h3 class="heading no-num no-ref settled" id="index-defined-elsewhere"><span class="content">Terms defined by reference</span><a class="self-link" href="#index-defined-elsewhere"></a></h3>
@@ -2511,6 +2577,17 @@ only the load that initiated the request.</p>
       <a data-link-type="biblio">[CSS-CASCADE-5]</a> defines the following terms:
       <ul>
        <li><span class="dfn-paneled" id="a4eb3c57">used value</span>
+      </ul>
+     <li>
+      <a data-link-type="biblio">[CSS-COLOR-4]</a> defines the following terms:
+      <ul>
+       <li><span class="dfn-paneled" id="cad72d2f">currentcolor</span>
+       <li><span class="dfn-paneled" id="c594d147">parse a CSS &lt;color> value</span>
+      </ul>
+     <li>
+      <a data-link-type="biblio">[CSS-COLOR-5]</a> defines the following terms:
+      <ul>
+       <li><span class="dfn-paneled" id="1548047a">&lt;color></span>
       </ul>
      <li>
       <a data-link-type="biblio">[CSS-DISPLAY-3]</a> defines the following terms:
@@ -2736,6 +2813,10 @@ only the load that initiated the request.</p>
    <dd>Elika Etemad. <a href="https://drafts.csswg.org/css-box-3/"><cite>CSS Box Model Module Level 3</cite></a>. URL: <a href="https://drafts.csswg.org/css-box-3/">https://drafts.csswg.org/css-box-3/</a>
    <dt id="biblio-css-cascade-5">[CSS-CASCADE-5]
    <dd>Elika Etemad; Miriam Suzanne; Tab Atkins Jr.. <a href="https://drafts.csswg.org/css-cascade-5/"><cite>CSS Cascading and Inheritance Level 5</cite></a>. URL: <a href="https://drafts.csswg.org/css-cascade-5/">https://drafts.csswg.org/css-cascade-5/</a>
+   <dt id="biblio-css-color-4">[CSS-COLOR-4]
+   <dd>Tab Atkins Jr.; Chris Lilley; Lea Verou. <a href="https://drafts.csswg.org/css-color-4/"><cite>CSS Color Module Level 4</cite></a>. URL: <a href="https://drafts.csswg.org/css-color-4/">https://drafts.csswg.org/css-color-4/</a>
+   <dt id="biblio-css-color-5">[CSS-COLOR-5]
+   <dd>Chris Lilley; Una Kravets; Lea Verou. <a href="https://drafts.csswg.org/css-color-5/"><cite>CSS Color Module Level 5</cite></a>. URL: <a href="https://drafts.csswg.org/css-color-5/">https://drafts.csswg.org/css-color-5/</a>
    <dt id="biblio-css-display-3">[CSS-DISPLAY-3]
    <dd>Tab Atkins Jr.; Elika Etemad. <a href="https://drafts.csswg.org/css-display/"><cite>CSS Display Module Level 3</cite></a>. URL: <a href="https://drafts.csswg.org/css-display/">https://drafts.csswg.org/css-display/</a>
    <dt id="biblio-css-images-3">[CSS-IMAGES-3]
@@ -2800,6 +2881,7 @@ only the load that initiated the request.</p>
   [<a class="idl-code" data-link-type="extended-attribute" href="https://html.spec.whatwg.org/multipage/custom-elements.html#cereactions"><c- g>CEReactions</c-></a>, <a class="idl-code" data-link-type="extended-attribute" href="https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#xattr-reflect"><c- g>Reflect</c-></a>] <c- b>attribute</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-boolean"><c- b>boolean</c-></a> <a data-type="boolean" href="#dom-htmlmodelelement-loop"><code><c- g>loop</c-></code></a>;
   [<a class="idl-code" data-link-type="extended-attribute" href="https://html.spec.whatwg.org/multipage/custom-elements.html#cereactions"><c- g>CEReactions</c-></a>] <c- b>attribute</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-DOMString"><c- b>DOMString</c-></a>? <a data-type="DOMString?" href="#dom-htmlmodelelement-crossorigin"><code><c- g>crossOrigin</c-></code></a>;
   [<a class="idl-code" data-link-type="extended-attribute" href="https://html.spec.whatwg.org/multipage/custom-elements.html#cereactions"><c- g>CEReactions</c-></a>, <a class="idl-code" data-link-type="extended-attribute" href="https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#xattr-reflecturl"><c- g>ReflectURL</c-></a>] <c- b>attribute</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-USVString"><c- b>USVString</c-></a> <a data-type="USVString" href="#dom-htmlmodelelement-poster"><code><c- g>poster</c-></code></a>;
+  [<a class="idl-code" data-link-type="extended-attribute" href="https://html.spec.whatwg.org/multipage/custom-elements.html#cereactions"><c- g>CEReactions</c-></a>, <a class="idl-code" data-link-type="extended-attribute" href="https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#xattr-reflect"><c- g>Reflect</c-></a>] <c- b>attribute</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-DOMString"><c- b>DOMString</c-></a> <a data-type="DOMString" href="#dom-htmlmodelelement-surfacecolor"><code><c- g>surfaceColor</c-></code></a>;
 
   <c- b>readonly</c-> <c- b>attribute</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-promise"><c- b>Promise</c-></a>&lt;<a data-link-type="idl-name" href="#htmlmodelelement"><c- n>HTMLModelElement</c-></a>> <a data-readonly data-type="Promise<HTMLModelElement>" href="#dom-htmlmodelelement-ready"><code><c- g>ready</c-></code></a>;
   <c- b>readonly</c-> <c- b>attribute</c-> <a data-link-type="idl-name" href="https://drafts.csswg.org/geometry-1/#dompointreadonly"><c- n>DOMPointReadOnly</c-></a> <a data-readonly data-type="DOMPointReadOnly" href="#dom-htmlmodelelement-boundingboxcenter"><code><c- g>boundingBoxCenter</c-></code></a>;
@@ -3018,6 +3100,7 @@ let dfnPanelData = {
 "0fc40460": {"dfnID":"0fc40460","dfnText":"canvas","external":true,"refSections":[{"refs":[{"id":"ref-for-canvas"}],"title":"16. Accessibility"}],"url":"https://html.spec.whatwg.org/multipage/canvas.html#canvas"},
 "11289557": {"dfnID":"11289557","dfnText":"figcaption","external":true,"refSections":[{"refs":[{"id":"ref-for-the-figcaption-element"}],"title":"11. HTML Integrations"}],"url":"https://html.spec.whatwg.org/multipage/grouping-content.html#the-figcaption-element"},
 "1236ac1a": {"dfnID":"1236ac1a","dfnText":"flow content","external":true,"refSections":[{"refs":[{"id":"ref-for-flow-content-2"}],"title":"4. The model element"},{"refs":[{"id":"ref-for-flow-content-2\u2460"}],"title":"11. HTML Integrations"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#flow-content-2"},
+"1548047a": {"dfnID":"1548047a","dfnText":"<color>","external":true,"refSections":[{"refs":[{"id":"ref-for-typedef-color"}],"title":"4.9. surfacecolor attribute"}],"url":"https://drafts.csswg.org/css-color-5/#typedef-color"},
 "16789bc0": {"dfnID":"16789bc0","dfnText":"page zoom","external":true,"refSections":[{"refs":[{"id":"ref-for-page-zoom"}],"title":"8.2.2. Coordinate spaces and length units"}],"url":"https://drafts.csswg.org/cssom-view-1/#page-zoom"},
 "19686e21": {"dfnID":"19686e21","dfnText":"scale","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-visualviewport-scale"}],"title":"8.2.2. Coordinate spaces and length units"}],"url":"https://drafts.csswg.org/cssom-view-1/#dom-visualviewport-scale"},
 "1b04994c": {"dfnID":"1b04994c","dfnText":"valid MIME type string","external":true,"refSections":[{"refs":[{"id":"ref-for-valid-mime-type"}],"title":"5.1. The source element\u2019s parent is a model element"}],"url":"https://mimesniff.spec.whatwg.org/#valid-mime-type"},
@@ -3037,7 +3120,7 @@ let dfnPanelData = {
 "3b2ff63e": {"dfnID":"3b2ff63e","dfnText":"browsing context","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-document-bc"}],"title":"5.1. The source element\u2019s parent is a model element"}],"url":"https://html.spec.whatwg.org/multipage/document-sequences.html#concept-document-bc"},
 "3d9fa2e0": {"dfnID":"3d9fa2e0","dfnText":"transform a point with a matrix","external":true,"refSections":[{"refs":[{"id":"ref-for-transform-a-point-with-a-matrix"}],"title":"8.1.1. Environment map rotation"},{"refs":[{"id":"ref-for-transform-a-point-with-a-matrix\u2460"}],"title":"8.2.2. Coordinate spaces and length units"}],"url":"https://drafts.csswg.org/geometry-1/#transform-a-point-with-a-matrix"},
 "3e3b4747": {"dfnID":"3e3b4747","dfnText":"absolute length","external":true,"refSections":[{"refs":[{"id":"ref-for-absolute-length"}],"title":"8.2.2. Coordinate spaces and length units"}],"url":"https://drafts.csswg.org/css-values-4/#absolute-length"},
-"402ed79d": {"dfnID":"402ed79d","dfnText":"CEReactions","external":true,"refSections":[{"refs":[{"id":"ref-for-cereactions"},{"id":"ref-for-cereactions\u2460"},{"id":"ref-for-cereactions\u2461"},{"id":"ref-for-cereactions\u2462"},{"id":"ref-for-cereactions\u2463"},{"id":"ref-for-cereactions\u2464"},{"id":"ref-for-cereactions\u2465"}],"title":"4. The model element"}],"url":"https://html.spec.whatwg.org/multipage/custom-elements.html#cereactions"},
+"402ed79d": {"dfnID":"402ed79d","dfnText":"CEReactions","external":true,"refSections":[{"refs":[{"id":"ref-for-cereactions"},{"id":"ref-for-cereactions\u2460"},{"id":"ref-for-cereactions\u2461"},{"id":"ref-for-cereactions\u2462"},{"id":"ref-for-cereactions\u2463"},{"id":"ref-for-cereactions\u2464"},{"id":"ref-for-cereactions\u2465"},{"id":"ref-for-cereactions\u2466"}],"title":"4. The model element"}],"url":"https://html.spec.whatwg.org/multipage/custom-elements.html#cereactions"},
 "42c6d076": {"dfnID":"42c6d076","dfnText":"CORS settings attribute credentials mode","external":true,"refSections":[{"refs":[{"id":"ref-for-cors-settings-attribute-credentials-mode"}],"title":"4.4. crossorigin attribute"},{"refs":[{"id":"ref-for-cors-settings-attribute-credentials-mode\u2460"}],"title":"15.2. CORS"}],"url":"https://html.spec.whatwg.org/multipage/urls-and-fetching.html#cors-settings-attribute-credentials-mode"},
 "45daa2a0": {"dfnID":"45daa2a0","dfnText":"width","external":true,"refSections":[{"refs":[{"id":"ref-for-attr-dim-width"}],"title":"5.1. The source element\u2019s parent is a model element"}],"url":"https://html.spec.whatwg.org/multipage/embedded-content-other.html#attr-dim-width"},
 "4fb0fc06": {"dfnID":"4fb0fc06","dfnText":"delays the load event","external":true,"refSections":[{"refs":[{"id":"ref-for-delay-the-load-event"}],"title":"4.7. poster attribute"}],"url":"https://html.spec.whatwg.org/multipage/parsing.html#delay-the-load-event"},
@@ -3051,7 +3134,7 @@ let dfnPanelData = {
 "55b2f02c": {"dfnID":"55b2f02c","dfnText":"poster","external":true,"refSections":[{"refs":[{"id":"d6fa38370"},{"id":"ref-for-attr-video-poster"}],"title":"4.7. poster attribute"}],"url":"https://html.spec.whatwg.org/multipage/media.html#attr-video-poster"},
 "56f81a8e": {"dfnID":"56f81a8e","dfnText":"new","external":true,"refSections":[{"refs":[{"id":"ref-for-new"},{"id":"ref-for-new\u2460"}],"title":"8.2.3. Model bounds and fitting"}],"url":"https://webidl.spec.whatwg.org/#new"},
 "576ed880": {"dfnID":"576ed880","dfnText":"content box","external":true,"refSections":[{"refs":[{"id":"ref-for-content-box"}],"title":"8.2.2. Coordinate spaces and length units"},{"refs":[{"id":"ref-for-content-box\u2460"}],"title":"8.2.3. Model bounds and fitting"},{"refs":[{"id":"ref-for-content-box\u2461"}],"title":"13. Fullscreen integration"}],"url":"https://drafts.csswg.org/css-box-3/#content-box"},
-"5ab7b520": {"dfnID":"5ab7b520","dfnText":"reflect","external":true,"refSections":[{"refs":[{"id":"ref-for-reflect"}],"title":"4.1. autoplay attribute"},{"refs":[{"id":"ref-for-reflect\u2460"}],"title":"4.2. stagemode attribute"},{"refs":[{"id":"ref-for-reflect\u2461"}],"title":"4.4. crossorigin attribute"},{"refs":[{"id":"ref-for-reflect\u2462"}],"title":"4.6. loop attribute"},{"refs":[{"id":"ref-for-reflect\u2463"}],"title":"4.7. poster attribute"},{"refs":[{"id":"ref-for-reflect\u2464"}],"title":"4.8. src attribute"}],"url":"https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#reflect"},
+"5ab7b520": {"dfnID":"5ab7b520","dfnText":"reflect","external":true,"refSections":[{"refs":[{"id":"ref-for-reflect"}],"title":"4.1. autoplay attribute"},{"refs":[{"id":"ref-for-reflect\u2460"}],"title":"4.2. stagemode attribute"},{"refs":[{"id":"ref-for-reflect\u2461"}],"title":"4.4. crossorigin attribute"},{"refs":[{"id":"ref-for-reflect\u2462"}],"title":"4.6. loop attribute"},{"refs":[{"id":"ref-for-reflect\u2463"}],"title":"4.7. poster attribute"},{"refs":[{"id":"ref-for-reflect\u2464"}],"title":"4.8. src attribute"},{"refs":[{"id":"ref-for-reflect\u2465"}],"title":"4.9. surfacecolor attribute"}],"url":"https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#reflect"},
 "5f90bbfb": {"dfnID":"5f90bbfb","dfnText":"undefined","external":true,"refSections":[{"refs":[{"id":"ref-for-idl-undefined"}],"title":"4. The model element"}],"url":"https://webidl.spec.whatwg.org/#idl-undefined"},
 "5fd23811": {"dfnID":"5fd23811","dfnText":"fire an event","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-event-fire"}],"title":"5.1. The source element\u2019s parent is a model element"}],"url":"https://dom.spec.whatwg.org/#concept-event-fire"},
 "61fc66bc": {"dfnID":"61fc66bc","dfnText":"height","external":true,"refSections":[{"refs":[{"id":"ref-for-attr-dim-height"}],"title":"5.1. The source element\u2019s parent is a model element"}],"url":"https://html.spec.whatwg.org/multipage/embedded-content-other.html#attr-dim-height"},
@@ -3070,7 +3153,7 @@ let dfnPanelData = {
 "8413f018": {"dfnID":"8413f018","dfnText":"source removing steps","external":true,"refSections":[{"refs":[{"id":"ref-for-the-source-element:html-element-removing-steps"}],"title":"5.1. The source element\u2019s parent is a model element"}],"url":"https://html.spec.whatwg.org/multipage/embedded-content.html#the-source-element:html-element-removing-steps"},
 "857d5516": {"dfnID":"857d5516","dfnText":"client","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-request-client"}],"title":"15.2. CORS"}],"url":"https://fetch.spec.whatwg.org/#concept-request-client"},
 "864d601e": {"dfnID":"864d601e","dfnText":"DOMPointReadOnly","external":true,"refSections":[{"refs":[{"id":"ref-for-dompointreadonly"},{"id":"ref-for-dompointreadonly\u2460"}],"title":"4. The model element"},{"refs":[{"id":"ref-for-dompointreadonly\u2461"}],"title":"5.1. The source element\u2019s parent is a model element"}],"url":"https://drafts.csswg.org/geometry-1/#dompointreadonly"},
-"8855a9aa": {"dfnID":"8855a9aa","dfnText":"DOMString","external":true,"refSections":[{"refs":[{"id":"ref-for-idl-DOMString"},{"id":"ref-for-idl-DOMString\u2460"}],"title":"4. The model element"}],"url":"https://webidl.spec.whatwg.org/#idl-DOMString"},
+"8855a9aa": {"dfnID":"8855a9aa","dfnText":"DOMString","external":true,"refSections":[{"refs":[{"id":"ref-for-idl-DOMString"},{"id":"ref-for-idl-DOMString\u2460"},{"id":"ref-for-idl-DOMString\u2461"}],"title":"4. The model element"}],"url":"https://webidl.spec.whatwg.org/#idl-DOMString"},
 "889e932f": {"dfnID":"889e932f","dfnText":"Exposed","external":true,"refSections":[{"refs":[{"id":"ref-for-Exposed"}],"title":"4. The model element"}],"url":"https://webidl.spec.whatwg.org/#Exposed"},
 "902380f7": {"dfnID":"902380f7","dfnText":"credentials mode","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-request-credentials-mode"}],"title":"15.2. CORS"}],"url":"https://fetch.spec.whatwg.org/#concept-request-credentials-mode"},
 "910a8e76": {"dfnID":"910a8e76","dfnText":"img-src","external":true,"refSections":[{"refs":[{"id":"ref-for-img-src"}],"title":"15.4. Content Security Policy"}],"url":"https://w3c.github.io/webappsec-csp/#img-src"},
@@ -3105,10 +3188,12 @@ let dfnPanelData = {
 "block-model-resource-loading": {"dfnID":"block-model-resource-loading","dfnText":"block model resource loading","external":false,"refSections":[{"refs":[{"id":"ref-for-block-model-resource-loading"},{"id":"ref-for-block-model-resource-loading\u2460"}],"title":"15.1. Secure contexts"}],"url":"#block-model-resource-loading"},
 "bounding-box-calculation-algorithm": {"dfnID":"bounding-box-calculation-algorithm","dfnText":"bounding box calculation algorithm","external":false,"refSections":[{"refs":[{"id":"ref-for-bounding-box-calculation-algorithm"},{"id":"ref-for-bounding-box-calculation-algorithm\u2460"},{"id":"ref-for-bounding-box-calculation-algorithm\u2461"}],"title":"8.2.3. Model bounds and fitting"},{"refs":[{"id":"ref-for-bounding-box-calculation-algorithm\u2462"}],"title":"8.2.5. Orbit fit"}],"url":"#bounding-box-calculation-algorithm"},
 "c0159396": {"dfnID":"c0159396","dfnText":"devicePixelRatio","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-window-devicepixelratio"},{"id":"ref-for-dom-window-devicepixelratio\u2460"},{"id":"ref-for-dom-window-devicepixelratio\u2461"},{"id":"ref-for-dom-window-devicepixelratio\u2462"}],"title":"8.2.2. Coordinate spaces and length units"}],"url":"https://drafts.csswg.org/cssom-view-1/#dom-window-devicepixelratio"},
-"c207bdef": {"dfnID":"c207bdef","dfnText":"Reflect","external":true,"refSections":[{"refs":[{"id":"ref-for-xattr-reflect"},{"id":"ref-for-xattr-reflect\u2460"},{"id":"ref-for-xattr-reflect\u2461"},{"id":"ref-for-xattr-reflect\u2462"},{"id":"ref-for-xattr-reflect\u2463"}],"title":"4. The model element"}],"url":"https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#xattr-reflect"},
+"c207bdef": {"dfnID":"c207bdef","dfnText":"Reflect","external":true,"refSections":[{"refs":[{"id":"ref-for-xattr-reflect"},{"id":"ref-for-xattr-reflect\u2460"},{"id":"ref-for-xattr-reflect\u2461"},{"id":"ref-for-xattr-reflect\u2462"},{"id":"ref-for-xattr-reflect\u2463"},{"id":"ref-for-xattr-reflect\u2464"}],"title":"4. The model element"}],"url":"https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#xattr-reflect"},
 "c3e881ef": {"dfnID":"c3e881ef","dfnText":"SecurityError","external":true,"refSections":[{"refs":[{"id":"ref-for-securityerror"}],"title":"15.1. Secure contexts"}],"url":"https://webidl.spec.whatwg.org/#securityerror"},
+"c594d147": {"dfnID":"c594d147","dfnText":"parse a CSS <color> value","external":true,"refSections":[{"refs":[{"id":"ref-for-parse-a-css-color-value"}],"title":"4.9. surfacecolor attribute"}],"url":"https://drafts.csswg.org/css-color-4/#parse-a-css-color-value"},
 "c7740004": {"dfnID":"c7740004","dfnText":"fallback content","external":true,"refSections":[{"refs":[{"id":"ref-for-fallback-content"}],"title":"4. The model element"},{"refs":[{"id":"ref-for-fallback-content\u2460"}],"title":"5.1. The source element\u2019s parent is a model element"},{"refs":[{"id":"ref-for-fallback-content\u2461"}],"title":"8.3.1. Replaced-element sizing"},{"refs":[{"id":"ref-for-fallback-content\u2462"}],"title":"8.3.2. Poster display"},{"refs":[{"id":"ref-for-fallback-content\u2463"}],"title":"15.1. Secure contexts"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#fallback-content"},
 "cad61a81": {"dfnID":"cad61a81","dfnText":"valid non-empty URL potentially surrounded by spaces","external":true,"refSections":[{"refs":[{"id":"ref-for-valid-non-empty-url-potentially-surrounded-by-spaces"}],"title":"4.7. poster attribute"},{"refs":[{"id":"ref-for-valid-non-empty-url-potentially-surrounded-by-spaces\u2460"}],"title":"4.8. src attribute"},{"refs":[{"id":"ref-for-valid-non-empty-url-potentially-surrounded-by-spaces\u2461"}],"title":"5.1. The source element\u2019s parent is a model element"}],"url":"https://html.spec.whatwg.org/multipage/urls-and-fetching.html#valid-non-empty-url-potentially-surrounded-by-spaces"},
+"cad72d2f": {"dfnID":"cad72d2f","dfnText":"currentcolor","external":true,"refSections":[{"refs":[{"id":"ref-for-valdef-color-currentcolor"}],"title":"4.9. surfacecolor attribute"}],"url":"https://drafts.csswg.org/css-color-4/#valdef-color-currentcolor"},
 "cb98f71f": {"dfnID":"cb98f71f","dfnText":"mode","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-request-mode"}],"title":"15.2. CORS"}],"url":"https://fetch.spec.whatwg.org/#concept-request-mode"},
 "configure-a-model-request": {"dfnID":"configure-a-model-request","dfnText":"configure a model request","external":false,"refSections":[{"refs":[{"id":"ref-for-configure-a-model-request"}],"title":"4.7. poster attribute"},{"refs":[{"id":"ref-for-configure-a-model-request\u2460"}],"title":"15.2. CORS"}],"url":"#configure-a-model-request"},
 "css-derived-meter": {"dfnID":"css-derived-meter","dfnText":"CSS-derived meter","external":false,"refSections":[{"refs":[{"id":"ref-for-css-derived-meter"},{"id":"ref-for-css-derived-meter\u2460"},{"id":"ref-for-css-derived-meter\u2461"}],"title":"8.2.2. Coordinate spaces and length units"},{"refs":[{"id":"ref-for-css-derived-meter\u2462"},{"id":"ref-for-css-derived-meter\u2463"}],"title":"8.2.3. Model bounds and fitting"},{"refs":[{"id":"ref-for-css-derived-meter\u2464"}],"title":"8.2.5. Orbit fit"}],"url":"#css-derived-meter"},
@@ -3125,6 +3210,7 @@ let dfnPanelData = {
 "db3b2dfc": {"dfnID":"db3b2dfc","dfnText":"isSecureContext","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-issecurecontext"}],"title":"15.1. Secure contexts"}],"url":"https://html.spec.whatwg.org/multipage/webappapis.html#dom-issecurecontext"},
 "dc1cd39b": {"dfnID":"dc1cd39b","dfnText":"URL","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-request-url"}],"title":"4.7. poster attribute"}],"url":"https://fetch.spec.whatwg.org/#concept-request-url"},
 "determine-a-model-poster-frame": {"dfnID":"determine-a-model-poster-frame","dfnText":"determine a model poster frame","external":false,"refSections":[{"refs":[{"id":"ref-for-determine-a-model-poster-frame"}],"title":"4.7. poster attribute"},{"refs":[{"id":"ref-for-determine-a-model-poster-frame\u2460"}],"title":"15.4.1. Fetch failures"}],"url":"#determine-a-model-poster-frame"},
+"determine-a-model-surface-color": {"dfnID":"determine-a-model-surface-color","dfnText":"determine a model surface color","external":false,"refSections":[{"refs":[{"id":"ref-for-determine-a-model-surface-color"}],"title":"5.1. The source element\u2019s parent is a model element"}],"url":"#determine-a-model-surface-color"},
 "determine-model-natural-dimensions": {"dfnID":"determine-model-natural-dimensions","dfnText":"determine model natural dimensions","external":false,"refSections":[{"refs":[{"id":"ref-for-determine-model-natural-dimensions"}],"title":"8.3.1. Replaced-element sizing"}],"url":"#determine-model-natural-dimensions"},
 "dom-htmlmodelelement-autoplay": {"dfnID":"dom-htmlmodelelement-autoplay","dfnText":"autoplay","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlmodelelement-autoplay"}],"title":"4.1. autoplay attribute"}],"url":"#dom-htmlmodelelement-autoplay"},
 "dom-htmlmodelelement-boundingboxcenter": {"dfnID":"dom-htmlmodelelement-boundingboxcenter","dfnText":"boundingBoxCenter","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlmodelelement-boundingboxcenter"}],"title":"5.1. The source element\u2019s parent is a model element"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-boundingboxcenter\u2460"}],"title":"8.2.2. Coordinate spaces and length units"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-boundingboxcenter\u2461"}],"title":"8.2.3. Model bounds and fitting"}],"url":"#dom-htmlmodelelement-boundingboxcenter"},
@@ -3137,9 +3223,10 @@ let dfnPanelData = {
 "dom-htmlmodelelement-height": {"dfnID":"dom-htmlmodelelement-height","dfnText":"height","external":false,"refSections":[],"url":"#dom-htmlmodelelement-height"},
 "dom-htmlmodelelement-loop": {"dfnID":"dom-htmlmodelelement-loop","dfnText":"loop","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlmodelelement-loop"}],"title":"4.6. loop attribute"}],"url":"#dom-htmlmodelelement-loop"},
 "dom-htmlmodelelement-poster": {"dfnID":"dom-htmlmodelelement-poster","dfnText":"poster","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlmodelelement-poster"}],"title":"4.7. poster attribute"}],"url":"#dom-htmlmodelelement-poster"},
-"dom-htmlmodelelement-ready": {"dfnID":"dom-htmlmodelelement-ready","dfnText":"ready","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlmodelelement-ready"}],"title":"4.1. autoplay attribute"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-ready\u2460"}],"title":"4.7. poster attribute"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-ready\u2461"}],"title":"5.1. The source element\u2019s parent is a model element"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-ready\u2462"}],"title":"8.2. Model pose"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-ready\u2463"}],"title":"8.3.2. Poster display"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-ready\u2464"}],"title":"9. Events"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-ready\u2465"}],"title":"15.1. Secure contexts"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-ready\u2466"}],"title":"15.4.1. Fetch failures"}],"url":"#dom-htmlmodelelement-ready"},
+"dom-htmlmodelelement-ready": {"dfnID":"dom-htmlmodelelement-ready","dfnText":"ready","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlmodelelement-ready"}],"title":"4.1. autoplay attribute"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-ready\u2460"}],"title":"4.7. poster attribute"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-ready\u2461"}],"title":"4.9. surfacecolor attribute"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-ready\u2462"}],"title":"5.1. The source element\u2019s parent is a model element"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-ready\u2463"}],"title":"8.2. Model pose"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-ready\u2464"}],"title":"8.3.2. Poster display"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-ready\u2465"}],"title":"9. Events"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-ready\u2466"}],"title":"15.1. Secure contexts"},{"refs":[{"id":"ref-for-dom-htmlmodelelement-ready\u2467"}],"title":"15.4.1. Fetch failures"}],"url":"#dom-htmlmodelelement-ready"},
 "dom-htmlmodelelement-src": {"dfnID":"dom-htmlmodelelement-src","dfnText":"src","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlmodelelement-src"}],"title":"4.8. src attribute"}],"url":"#dom-htmlmodelelement-src"},
 "dom-htmlmodelelement-stagemode": {"dfnID":"dom-htmlmodelelement-stagemode","dfnText":"stageMode","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlmodelelement-stagemode"}],"title":"4.2. stagemode attribute"}],"url":"#dom-htmlmodelelement-stagemode"},
+"dom-htmlmodelelement-surfacecolor": {"dfnID":"dom-htmlmodelelement-surfacecolor","dfnText":"surfaceColor","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlmodelelement-surfacecolor"}],"title":"4.9. surfacecolor attribute"}],"url":"#dom-htmlmodelelement-surfacecolor"},
 "dom-htmlmodelelement-width": {"dfnID":"dom-htmlmodelelement-width","dfnText":"width","external":false,"refSections":[],"url":"#dom-htmlmodelelement-width"},
 "e10e7eb7": {"dfnID":"e10e7eb7","dfnText":"DOM manipulation task source","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-manipulation-task-source"}],"title":"5.1. The source element\u2019s parent is a model element"}],"url":"https://html.spec.whatwg.org/multipage/webappapis.html#dom-manipulation-task-source"},
 "e2e08d07": {"dfnID":"e2e08d07","dfnText":"transform","external":true,"refSections":[{"refs":[{"id":"ref-for-propdef-transform"}],"title":"8.2.2. Coordinate spaces and length units"}],"url":"https://drafts.csswg.org/css-transforms-1/#propdef-transform"},
@@ -3156,13 +3243,14 @@ let dfnPanelData = {
 "element-attrdef-model-poster": {"dfnID":"element-attrdef-model-poster","dfnText":"poster","external":false,"refSections":[{"refs":[{"id":"ref-for-element-attrdef-model-poster"}],"title":"4. The model element"},{"refs":[{"id":"ref-for-element-attrdef-model-poster\u2460"},{"id":"ref-for-element-attrdef-model-poster\u2461"},{"id":"ref-for-element-attrdef-model-poster\u2462"},{"id":"ref-for-element-attrdef-model-poster\u2463"},{"id":"ref-for-element-attrdef-model-poster\u2464"},{"id":"ref-for-element-attrdef-model-poster\u2465"}],"title":"4.7. poster attribute"}],"url":"#element-attrdef-model-poster"},
 "element-attrdef-model-src": {"dfnID":"element-attrdef-model-src","dfnText":"src","external":false,"refSections":[{"refs":[{"id":"ref-for-element-attrdef-model-src"}],"title":"3.3. Supporting multiple formats"},{"refs":[{"id":"ref-for-element-attrdef-model-src\u2460"},{"id":"ref-for-element-attrdef-model-src\u2461"},{"id":"ref-for-element-attrdef-model-src\u2462"}],"title":"4. The model element"},{"refs":[{"id":"ref-for-element-attrdef-model-src\u2463"}],"title":"4.8. src attribute"},{"refs":[{"id":"ref-for-element-attrdef-model-src\u2464"},{"id":"ref-for-element-attrdef-model-src\u2465"},{"id":"ref-for-element-attrdef-model-src\u2466"}],"title":"5.1. The source element\u2019s parent is a model element"}],"url":"#element-attrdef-model-src"},
 "element-attrdef-model-stagemode": {"dfnID":"element-attrdef-model-stagemode","dfnText":"stagemode","external":false,"refSections":[{"refs":[{"id":"ref-for-element-attrdef-model-stagemode"},{"id":"ref-for-element-attrdef-model-stagemode\u2460"}],"title":"4. The model element"},{"refs":[{"id":"ref-for-element-attrdef-model-stagemode\u2461"},{"id":"ref-for-element-attrdef-model-stagemode\u2462"}],"title":"4.2. stagemode attribute"},{"refs":[{"id":"ref-for-element-attrdef-model-stagemode\u2463"}],"title":"8.2.5. Orbit fit"}],"url":"#element-attrdef-model-stagemode"},
-"element-attrdef-model-width": {"dfnID":"element-attrdef-model-width","dfnText":"width","external":false,"refSections":[{"refs":[{"id":"ref-for-element-attrdef-model-width"}],"title":"4. The model element"},{"refs":[{"id":"ref-for-element-attrdef-model-width\u2460"}],"title":"4.9. width attribute"},{"refs":[{"id":"ref-for-element-attrdef-model-width\u2461"}],"title":"8.2.3. Model bounds and fitting"},{"refs":[{"id":"ref-for-element-attrdef-model-width\u2462"}],"title":"8.2.4. Automatic fitting after resize"},{"refs":[{"id":"ref-for-element-attrdef-model-width\u2463"}],"title":"8.3.1. Replaced-element sizing"}],"url":"#element-attrdef-model-width"},
+"element-attrdef-model-surfacecolor": {"dfnID":"element-attrdef-model-surfacecolor","dfnText":"surfacecolor","external":false,"refSections":[{"refs":[{"id":"ref-for-element-attrdef-model-surfacecolor"}],"title":"4. The model element"},{"refs":[{"id":"ref-for-element-attrdef-model-surfacecolor\u2460"},{"id":"ref-for-element-attrdef-model-surfacecolor\u2461"},{"id":"ref-for-element-attrdef-model-surfacecolor\u2462"},{"id":"ref-for-element-attrdef-model-surfacecolor\u2463"},{"id":"ref-for-element-attrdef-model-surfacecolor\u2464"},{"id":"ref-for-element-attrdef-model-surfacecolor\u2465"}],"title":"4.9. surfacecolor attribute"}],"url":"#element-attrdef-model-surfacecolor"},
+"element-attrdef-model-width": {"dfnID":"element-attrdef-model-width","dfnText":"width","external":false,"refSections":[{"refs":[{"id":"ref-for-element-attrdef-model-width"}],"title":"4. The model element"},{"refs":[{"id":"ref-for-element-attrdef-model-width\u2460"}],"title":"4.10. width attribute"},{"refs":[{"id":"ref-for-element-attrdef-model-width\u2461"}],"title":"8.2.3. Model bounds and fitting"},{"refs":[{"id":"ref-for-element-attrdef-model-width\u2462"}],"title":"8.2.4. Automatic fitting after resize"},{"refs":[{"id":"ref-for-element-attrdef-model-width\u2463"}],"title":"8.3.1. Replaced-element sizing"}],"url":"#element-attrdef-model-width"},
 "element-space": {"dfnID":"element-space","dfnText":"element space","external":false,"refSections":[{"refs":[{"id":"ref-for-element-space"}],"title":"6.2. orbit"},{"refs":[{"id":"ref-for-element-space\u2460"},{"id":"ref-for-element-space\u2461"},{"id":"ref-for-element-space\u2462"}],"title":"8.1.1. Environment map rotation"},{"refs":[{"id":"ref-for-element-space\u2463"},{"id":"ref-for-element-space\u2464"},{"id":"ref-for-element-space\u2465"},{"id":"ref-for-element-space\u2466"}],"title":"8.2.2. Coordinate spaces and length units"},{"refs":[{"id":"ref-for-element-space\u2467"},{"id":"ref-for-element-space\u2468"},{"id":"ref-for-element-space\u2460\u24ea"}],"title":"8.2.3. Model bounds and fitting"},{"refs":[{"id":"ref-for-element-space\u2460\u2460"}],"title":"8.2.5. Orbit fit"}],"url":"#element-space"},
-"elementdef-model": {"dfnID":"elementdef-model","dfnText":"model","external":false,"refSections":[{"refs":[{"id":"ref-for-elementdef-model\u2461"},{"id":"ref-for-elementdef-model\u2462"},{"id":"ref-for-elementdef-model\u2463"},{"id":"ref-for-elementdef-model\u2464"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-elementdef-model\u2465"}],"title":"2.3. Stateful interaction with model contents"},{"refs":[{"id":"ref-for-elementdef-model\u2466"}],"title":"3.5. Making model accessible"},{"refs":[{"id":"ref-for-elementdef-model\u2467"}],"title":"3.6. Providing a loading preview and fallback content"},{"refs":[{"id":"ref-for-elementdef-model\u2468"},{"id":"ref-for-elementdef-model\u2460\u24ea"},{"id":"ref-for-elementdef-model\u2460\u2460"}],"title":"4. The model element"},{"refs":[{"id":"ref-for-elementdef-model\u2460\u2461"}],"title":"4.1. autoplay attribute"},{"refs":[{"id":"ref-for-elementdef-model\u2460\u2462"}],"title":"4.5. height attribute"},{"refs":[{"id":"ref-for-elementdef-model\u2460\u2463"}],"title":"4.6. loop attribute"},{"refs":[{"id":"ref-for-elementdef-model\u2460\u2464"},{"id":"ref-for-elementdef-model\u2460\u2465"},{"id":"ref-for-elementdef-model\u2460\u2466"}],"title":"4.7. poster attribute"},{"refs":[{"id":"ref-for-elementdef-model\u2460\u2467"}],"title":"4.9. width attribute"},{"refs":[{"id":"ref-for-elementdef-model\u2460\u2468"},{"id":"ref-for-elementdef-model\u2461\u24ea"},{"id":"ref-for-elementdef-model\u2461\u2460"},{"id":"ref-for-elementdef-model\u2461\u2461"},{"id":"ref-for-elementdef-model\u2461\u2462"},{"id":"ref-for-elementdef-model\u2461\u2463"},{"id":"ref-for-elementdef-model\u2461\u2464"},{"id":"ref-for-elementdef-model\u2461\u2465"},{"id":"ref-for-elementdef-model\u2461\u2466"},{"id":"ref-for-elementdef-model\u2461\u2467"},{"id":"ref-for-elementdef-model\u2461\u2468"},{"id":"ref-for-elementdef-model\u2462\u24ea"},{"id":"ref-for-elementdef-model\u2462\u2460"},{"id":"ref-for-elementdef-model\u2462\u2461"}],"title":"5.1. The source element\u2019s parent is a model element"},{"refs":[{"id":"ref-for-elementdef-model\u2462\u2462"},{"id":"ref-for-elementdef-model\u2462\u2463"}],"title":"8.1.1. Environment map rotation"},{"refs":[{"id":"ref-for-elementdef-model\u2462\u2464"}],"title":"8.2. Model pose"},{"refs":[{"id":"ref-for-elementdef-model\u2462\u2465"},{"id":"ref-for-elementdef-model\u2462\u2466"}],"title":"8.2.1. Restrictions on script-assigned transforms"},{"refs":[{"id":"ref-for-elementdef-model\u2462\u2467"},{"id":"ref-for-elementdef-model\u2462\u2468"},{"id":"ref-for-elementdef-model\u2463\u24ea"}],"title":"8.3.1. Replaced-element sizing"},{"refs":[{"id":"ref-for-elementdef-model\u2463\u2460"},{"id":"ref-for-elementdef-model\u2463\u2461"},{"id":"ref-for-elementdef-model\u2463\u2462"},{"id":"ref-for-elementdef-model\u2463\u2463"}],"title":"8.3.2. Poster display"},{"refs":[{"id":"ref-for-elementdef-model\u2463\u2464"}],"title":"9. Events"},{"refs":[{"id":"ref-for-elementdef-model\u2463\u2465"}],"title":"10. Formats"},{"refs":[{"id":"ref-for-elementdef-model\u2463\u2466"},{"id":"ref-for-elementdef-model\u2463\u2467"},{"id":"ref-for-elementdef-model\u2463\u2468"}],"title":"11. HTML Integrations"},{"refs":[{"id":"ref-for-elementdef-model\u2464\u24ea"}],"title":"11.2. Integrations with source element"},{"refs":[{"id":"ref-for-elementdef-model\u2464\u2460"}],"title":"13. Fullscreen integration"},{"refs":[{"id":"ref-for-elementdef-model\u2464\u2461"},{"id":"ref-for-elementdef-model\u2464\u2462"},{"id":"ref-for-elementdef-model\u2464\u2463"},{"id":"ref-for-elementdef-model\u2464\u2464"},{"id":"ref-for-elementdef-model\u2464\u2465"}],"title":"15.1. Secure contexts"},{"refs":[{"id":"ref-for-elementdef-model\u2464\u2466"}],"title":"15.2. CORS"},{"refs":[{"id":"ref-for-elementdef-model\u2464\u2467"}],"title":"16. Accessibility"},{"refs":[{"id":"ref-for-elementdef-model\u2464\u2468"}],"title":"16.2. For authors"},{"refs":[{"id":"ref-for-elementdef-model\u2465\u24ea"}],"title":"16.3. For implementers"}],"url":"#elementdef-model"},
+"elementdef-model": {"dfnID":"elementdef-model","dfnText":"model","external":false,"refSections":[{"refs":[{"id":"ref-for-elementdef-model\u2461"},{"id":"ref-for-elementdef-model\u2462"},{"id":"ref-for-elementdef-model\u2463"},{"id":"ref-for-elementdef-model\u2464"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-elementdef-model\u2465"}],"title":"2.3. Stateful interaction with model contents"},{"refs":[{"id":"ref-for-elementdef-model\u2466"}],"title":"3.5. Making model accessible"},{"refs":[{"id":"ref-for-elementdef-model\u2467"}],"title":"3.6. Providing a loading preview and fallback content"},{"refs":[{"id":"ref-for-elementdef-model\u2468"},{"id":"ref-for-elementdef-model\u2460\u24ea"},{"id":"ref-for-elementdef-model\u2460\u2460"}],"title":"4. The model element"},{"refs":[{"id":"ref-for-elementdef-model\u2460\u2461"}],"title":"4.1. autoplay attribute"},{"refs":[{"id":"ref-for-elementdef-model\u2460\u2462"}],"title":"4.5. height attribute"},{"refs":[{"id":"ref-for-elementdef-model\u2460\u2463"}],"title":"4.6. loop attribute"},{"refs":[{"id":"ref-for-elementdef-model\u2460\u2464"},{"id":"ref-for-elementdef-model\u2460\u2465"},{"id":"ref-for-elementdef-model\u2460\u2466"}],"title":"4.7. poster attribute"},{"refs":[{"id":"ref-for-elementdef-model\u2460\u2467"},{"id":"ref-for-elementdef-model\u2460\u2468"}],"title":"4.9. surfacecolor attribute"},{"refs":[{"id":"ref-for-elementdef-model\u2461\u24ea"}],"title":"4.10. width attribute"},{"refs":[{"id":"ref-for-elementdef-model\u2461\u2460"},{"id":"ref-for-elementdef-model\u2461\u2461"},{"id":"ref-for-elementdef-model\u2461\u2462"},{"id":"ref-for-elementdef-model\u2461\u2463"},{"id":"ref-for-elementdef-model\u2461\u2464"},{"id":"ref-for-elementdef-model\u2461\u2465"},{"id":"ref-for-elementdef-model\u2461\u2466"},{"id":"ref-for-elementdef-model\u2461\u2467"},{"id":"ref-for-elementdef-model\u2461\u2468"},{"id":"ref-for-elementdef-model\u2462\u24ea"},{"id":"ref-for-elementdef-model\u2462\u2460"},{"id":"ref-for-elementdef-model\u2462\u2461"},{"id":"ref-for-elementdef-model\u2462\u2462"},{"id":"ref-for-elementdef-model\u2462\u2463"}],"title":"5.1. The source element\u2019s parent is a model element"},{"refs":[{"id":"ref-for-elementdef-model\u2462\u2464"},{"id":"ref-for-elementdef-model\u2462\u2465"}],"title":"8.1.1. Environment map rotation"},{"refs":[{"id":"ref-for-elementdef-model\u2462\u2466"}],"title":"8.2. Model pose"},{"refs":[{"id":"ref-for-elementdef-model\u2462\u2467"},{"id":"ref-for-elementdef-model\u2462\u2468"}],"title":"8.2.1. Restrictions on script-assigned transforms"},{"refs":[{"id":"ref-for-elementdef-model\u2463\u24ea"},{"id":"ref-for-elementdef-model\u2463\u2460"},{"id":"ref-for-elementdef-model\u2463\u2461"}],"title":"8.3.1. Replaced-element sizing"},{"refs":[{"id":"ref-for-elementdef-model\u2463\u2462"},{"id":"ref-for-elementdef-model\u2463\u2463"},{"id":"ref-for-elementdef-model\u2463\u2464"},{"id":"ref-for-elementdef-model\u2463\u2465"}],"title":"8.3.2. Poster display"},{"refs":[{"id":"ref-for-elementdef-model\u2463\u2466"}],"title":"9. Events"},{"refs":[{"id":"ref-for-elementdef-model\u2463\u2467"}],"title":"10. Formats"},{"refs":[{"id":"ref-for-elementdef-model\u2463\u2468"},{"id":"ref-for-elementdef-model\u2464\u24ea"},{"id":"ref-for-elementdef-model\u2464\u2460"}],"title":"11. HTML Integrations"},{"refs":[{"id":"ref-for-elementdef-model\u2464\u2461"}],"title":"11.2. Integrations with source element"},{"refs":[{"id":"ref-for-elementdef-model\u2464\u2462"}],"title":"13. Fullscreen integration"},{"refs":[{"id":"ref-for-elementdef-model\u2464\u2463"},{"id":"ref-for-elementdef-model\u2464\u2464"},{"id":"ref-for-elementdef-model\u2464\u2465"},{"id":"ref-for-elementdef-model\u2464\u2466"},{"id":"ref-for-elementdef-model\u2464\u2467"}],"title":"15.1. Secure contexts"},{"refs":[{"id":"ref-for-elementdef-model\u2464\u2468"}],"title":"15.2. CORS"},{"refs":[{"id":"ref-for-elementdef-model\u2465\u24ea"}],"title":"16. Accessibility"},{"refs":[{"id":"ref-for-elementdef-model\u2465\u2460"}],"title":"16.2. For authors"},{"refs":[{"id":"ref-for-elementdef-model\u2465\u2461"}],"title":"16.3. For implementers"}],"url":"#elementdef-model"},
 "f2d2386d": {"dfnID":"f2d2386d","dfnText":"screen","external":true,"refSections":[{"refs":[{"id":"ref-for-valdef-media-screen"},{"id":"ref-for-valdef-media-screen\u2460"}],"title":"5.1. The source element\u2019s parent is a model element"}],"url":"https://drafts.csswg.org/mediaqueries-5/#valdef-media-screen"},
 "f49edb73": {"dfnID":"f49edb73","dfnText":"expose a user interface to the user","external":true,"refSections":[{"refs":[{"id":"ref-for-expose-a-user-interface-to-the-user"}],"title":"8.3.1. Replaced-element sizing"}],"url":"https://html.spec.whatwg.org/multipage/media.html#expose-a-user-interface-to-the-user"},
 "fa429fa0": {"dfnID":"fa429fa0","dfnText":"valid media query list","external":true,"refSections":[{"refs":[{"id":"ref-for-valid-media-query-list"}],"title":"5.1. The source element\u2019s parent is a model element"}],"url":"https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-media-query-list"},
-"fb5883a3": {"dfnID":"fb5883a3","dfnText":"valid non-negative integer","external":true,"refSections":[{"refs":[{"id":"ref-for-valid-non-negative-integer"}],"title":"4.5. height attribute"},{"refs":[{"id":"ref-for-valid-non-negative-integer\u2460"}],"title":"4.9. width attribute"}],"url":"https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-non-negative-integer"},
+"fb5883a3": {"dfnID":"fb5883a3","dfnText":"valid non-negative integer","external":true,"refSections":[{"refs":[{"id":"ref-for-valid-non-negative-integer"}],"title":"4.5. height attribute"},{"refs":[{"id":"ref-for-valid-non-negative-integer\u2460"}],"title":"4.10. width attribute"}],"url":"https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-non-negative-integer"},
 "fd0dd860": {"dfnID":"fd0dd860","dfnText":"replaced element","external":true,"refSections":[{"refs":[{"id":"ref-for-replaced-element"},{"id":"ref-for-replaced-element\u2460"}],"title":"8.3.1. Replaced-element sizing"}],"url":"https://drafts.csswg.org/css-display-3/#replaced-element"},
 "handle-a-model-animation-boundary": {"dfnID":"handle-a-model-animation-boundary","dfnText":"handle a model animation boundary","external":false,"refSections":[{"refs":[{"id":"ref-for-handle-a-model-animation-boundary"}],"title":"4.6. loop attribute"}],"url":"#handle-a-model-animation-boundary"},
 "htmlmodelelement": {"dfnID":"htmlmodelelement","dfnText":"HTMLModelElement","external":false,"refSections":[{"refs":[{"id":"ref-for-htmlmodelelement\u2460"},{"id":"ref-for-htmlmodelelement\u2461"}],"title":"4. The model element"},{"refs":[{"id":"ref-for-htmlmodelelement\u2462"}],"title":"15.1. Secure contexts"}],"url":"#htmlmodelelement"},
@@ -3181,8 +3269,9 @@ let dfnPanelData = {
 "select-a-model-source": {"dfnID":"select-a-model-source","dfnText":"select a model source","external":false,"refSections":[{"refs":[{"id":"ref-for-select-a-model-source"}],"title":"3.3. Supporting multiple formats"},{"refs":[{"id":"ref-for-select-a-model-source\u2460"}],"title":"5.1. The source element\u2019s parent is a model element"}],"url":"#select-a-model-source"},
 "stored-entity-transform": {"dfnID":"stored-entity-transform","dfnText":"stored entity transform","external":false,"refSections":[{"refs":[{"id":"ref-for-stored-entity-transform"}],"title":"8.2. Model pose"},{"refs":[{"id":"ref-for-stored-entity-transform\u2460"},{"id":"ref-for-stored-entity-transform\u2461"}],"title":"8.2.1. Restrictions on script-assigned transforms"},{"refs":[{"id":"ref-for-stored-entity-transform\u2462"}],"title":"8.2.3. Model bounds and fitting"},{"refs":[{"id":"ref-for-stored-entity-transform\u2463"}],"title":"8.2.5. Orbit fit"}],"url":"#stored-entity-transform"},
 "stored-environment-map-rotation": {"dfnID":"stored-environment-map-rotation","dfnText":"stored environment map rotation","external":false,"refSections":[{"refs":[{"id":"ref-for-stored-environment-map-rotation"},{"id":"ref-for-stored-environment-map-rotation\u2460"},{"id":"ref-for-stored-environment-map-rotation\u2461"},{"id":"ref-for-stored-environment-map-rotation\u2462"}],"title":"8.1.1. Environment map rotation"}],"url":"#stored-environment-map-rotation"},
+"stored-surface-color": {"dfnID":"stored-surface-color","dfnText":"stored surface color","external":false,"refSections":[{"refs":[{"id":"ref-for-stored-surface-color"}],"title":"4.9. surfacecolor attribute"},{"refs":[{"id":"ref-for-stored-surface-color\u2460"}],"title":"5.1. The source element\u2019s parent is a model element"}],"url":"#stored-surface-color"},
 "update-the-model-entity-transform": {"dfnID":"update-the-model-entity-transform","dfnText":"update the model entity transform","external":false,"refSections":[{"refs":[{"id":"ref-for-update-the-model-entity-transform"}],"title":"5.1. The source element\u2019s parent is a model element"},{"refs":[{"id":"ref-for-update-the-model-entity-transform\u2460"}],"title":"8.2.1. Restrictions on script-assigned transforms"},{"refs":[{"id":"ref-for-update-the-model-entity-transform\u2461"}],"title":"8.2.3. Model bounds and fitting"},{"refs":[{"id":"ref-for-update-the-model-entity-transform\u2462"},{"id":"ref-for-update-the-model-entity-transform\u2463"}],"title":"8.2.5. Orbit fit"}],"url":"#update-the-model-entity-transform"},
-"update-the-model-source": {"dfnID":"update-the-model-source","dfnText":"update the model source","external":false,"refSections":[{"refs":[{"id":"ref-for-update-the-model-source"},{"id":"ref-for-update-the-model-source\u2460"},{"id":"ref-for-update-the-model-source\u2461"},{"id":"ref-for-update-the-model-source\u2462"},{"id":"ref-for-update-the-model-source\u2463"},{"id":"ref-for-update-the-model-source\u2464"}],"title":"5.1. The source element\u2019s parent is a model element"},{"refs":[{"id":"ref-for-update-the-model-source\u2465"}],"title":"15.1. Secure contexts"}],"url":"#update-the-model-source"},
+"update-the-model-source": {"dfnID":"update-the-model-source","dfnText":"update the model source","external":false,"refSections":[{"refs":[{"id":"ref-for-update-the-model-source"}],"title":"4.9. surfacecolor attribute"},{"refs":[{"id":"ref-for-update-the-model-source\u2460"},{"id":"ref-for-update-the-model-source\u2461"},{"id":"ref-for-update-the-model-source\u2462"},{"id":"ref-for-update-the-model-source\u2463"},{"id":"ref-for-update-the-model-source\u2464"},{"id":"ref-for-update-the-model-source\u2465"}],"title":"5.1. The source element\u2019s parent is a model element"},{"refs":[{"id":"ref-for-update-the-model-source\u2466"}],"title":"15.1. Secure contexts"}],"url":"#update-the-model-source"},
 };
 
 document.addEventListener("DOMContentLoaded", ()=>{
@@ -3471,6 +3560,24 @@ function genLinkingSyntaxes(dfn) {
 }
 }
 </script>
+<script>/* Boilerplate: script-link-titles */
+"use strict";
+{
+let linkTitleData = {
+"https://drafts.csswg.org/css-color-5/#typedef-color": "Expands to: <alpha-value> | aliceblue | antiquewhite | aqua | aquamarine | azure | beige | bisque | black | blanchedalmond | blue | blueviolet | brown | burlywood | cadetblue | chartreuse | chocolate | coral | cornflowerblue | cornsilk | crimson | currentcolor | cyan | darkblue | darkcyan | darkgoldenrod | darkgray | darkgreen | darkgrey | darkkhaki | darkmagenta | darkolivegreen | darkorange | darkorchid | darkred | darksalmon | darkseagreen | darkslateblue | darkslategray | darkslategrey | darkturquoise | darkviolet | deeppink | deepskyblue | dimgray | dimgrey | dodgerblue | firebrick | floralwhite | forestgreen | fuchsia | gainsboro | ghostwhite | gold | goldenrod | gray | green | greenyellow | grey | honeydew | hotpink | indianred | indigo | ivory | khaki | lavender | lavenderblush | lawngreen | lemonchiffon | lightblue | lightcoral | lightcyan | lightgoldenrodyellow | lightgray | lightgreen | lightgrey | lightpink | lightsalmon | lightseagreen | lightskyblue | lightslategray | lightslategrey | lightsteelblue | lightyellow | lime | limegreen | linen | magenta | maroon | mediumaquamarine | mediumblue | mediumorchid | mediumpurple | mediumseagreen | mediumslateblue | mediumspringgreen | mediumturquoise | mediumvioletred | midnightblue | mintcream | mistyrose | moccasin | navajowhite | navy | none | oldlace | olive | olivedrab | orange | orangered | orchid | palegoldenrod | palegreen | paleturquoise | palevioletred | papayawhip | peachpuff | peru | pink | plum | powderblue | purple | rebeccapurple | red | rosybrown | royalblue | saddlebrown | salmon | sandybrown | seagreen | seashell | sienna | silver | skyblue | slateblue | slategray | slategrey | snow | springgreen | steelblue | tan | teal | thistle | tomato | transparent | turquoise | violet | wheat | white | whitesmoke | yellow | yellowgreen",
+};
+
+function setTypeTitles() {
+	for(let el of document.querySelectorAll("a[href]")) {
+		if(el.href in linkTitleData && !el.hasAttribute("title")) {
+			el.setAttribute("title", linkTitleData[el.href]);
+		}
+	}
+}
+
+document.addEventListener("DOMContentLoaded", setTypeTitles);
+}
+</script>
 <script>/* Boilerplate: script-ref-hints */
 "use strict";
 {
@@ -3481,6 +3588,7 @@ let refsData = {
 "#configure-a-model-request": {"displayText":"configure a model request","export":true,"for_":[],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"configure a model request","type":"dfn","url":"#configure-a-model-request"},
 "#css-derived-meter": {"displayText":"css-derived meter","export":true,"for_":[],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"css-derived meter","type":"dfn","url":"#css-derived-meter"},
 "#determine-a-model-poster-frame": {"displayText":"determine a model poster frame","export":true,"for_":[],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"determine a model poster frame","type":"dfn","url":"#determine-a-model-poster-frame"},
+"#determine-a-model-surface-color": {"displayText":"determine a model surface color","export":true,"for_":[],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"determine a model surface color","type":"dfn","url":"#determine-a-model-surface-color"},
 "#determine-model-natural-dimensions": {"displayText":"determine model natural dimensions","export":true,"for_":[],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"determine model natural dimensions","type":"dfn","url":"#determine-model-natural-dimensions"},
 "#dom-htmlmodelelement-autoplay": {"displayText":"autoplay","export":true,"for_":["HTMLModelElement"],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"autoplay","type":"attribute","url":"#dom-htmlmodelelement-autoplay"},
 "#dom-htmlmodelelement-boundingboxcenter": {"displayText":"boundingBoxCenter","export":true,"for_":["HTMLModelElement"],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"boundingBoxCenter","type":"attribute","url":"#dom-htmlmodelelement-boundingboxcenter"},
@@ -3495,6 +3603,7 @@ let refsData = {
 "#dom-htmlmodelelement-ready": {"displayText":"ready","export":true,"for_":["HTMLModelElement"],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"ready","type":"attribute","url":"#dom-htmlmodelelement-ready"},
 "#dom-htmlmodelelement-src": {"displayText":"src","export":true,"for_":["HTMLModelElement"],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"src","type":"attribute","url":"#dom-htmlmodelelement-src"},
 "#dom-htmlmodelelement-stagemode": {"displayText":"stageMode","export":true,"for_":["HTMLModelElement"],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"stageMode","type":"attribute","url":"#dom-htmlmodelelement-stagemode"},
+"#dom-htmlmodelelement-surfacecolor": {"displayText":"surfaceColor","export":true,"for_":["HTMLModelElement"],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"surfaceColor","type":"attribute","url":"#dom-htmlmodelelement-surfacecolor"},
 "#element-attrdef-model-autoplay": {"displayText":"autoplay","export":true,"for_":["model"],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"autoplay","type":"element-attr","url":"#element-attrdef-model-autoplay"},
 "#element-attrdef-model-crossorigin": {"displayText":"crossorigin","export":true,"for_":["model"],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"crossorigin","type":"element-attr","url":"#element-attrdef-model-crossorigin"},
 "#element-attrdef-model-height": {"displayText":"height","export":true,"for_":["model"],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"height","type":"element-attr","url":"#element-attrdef-model-height"},
@@ -3502,6 +3611,7 @@ let refsData = {
 "#element-attrdef-model-poster": {"displayText":"poster","export":true,"for_":["model"],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"poster","type":"element-attr","url":"#element-attrdef-model-poster"},
 "#element-attrdef-model-src": {"displayText":"src","export":true,"for_":["model"],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"src","type":"element-attr","url":"#element-attrdef-model-src"},
 "#element-attrdef-model-stagemode": {"displayText":"stagemode","export":true,"for_":["model"],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"stagemode","type":"element-attr","url":"#element-attrdef-model-stagemode"},
+"#element-attrdef-model-surfacecolor": {"displayText":"surfacecolor","export":true,"for_":["model"],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"surfacecolor","type":"element-attr","url":"#element-attrdef-model-surfacecolor"},
 "#element-attrdef-model-width": {"displayText":"width","export":true,"for_":["model"],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"width","type":"element-attr","url":"#element-attrdef-model-width"},
 "#element-space": {"displayText":"element space","export":true,"for_":[],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"element space","type":"dfn","url":"#element-space"},
 "#elementdef-model": {"displayText":"model","export":true,"for_":[],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"model","type":"element","url":"#elementdef-model"},
@@ -3521,6 +3631,7 @@ let refsData = {
 "#select-a-model-source": {"displayText":"select a model source","export":true,"for_":[],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"select a model source","type":"dfn","url":"#select-a-model-source"},
 "#stored-entity-transform": {"displayText":"stored entity transform","export":true,"for_":[],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"stored entity transform","type":"dfn","url":"#stored-entity-transform"},
 "#stored-environment-map-rotation": {"displayText":"stored environment map rotation","export":true,"for_":[],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"stored environment map rotation","type":"dfn","url":"#stored-environment-map-rotation"},
+"#stored-surface-color": {"displayText":"stored surface color","export":true,"for_":[],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"stored surface color","type":"dfn","url":"#stored-surface-color"},
 "#update-the-model-entity-transform": {"displayText":"update the model entity transform","export":true,"for_":[],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"update the model entity transform","type":"dfn","url":"#update-the-model-entity-transform"},
 "#update-the-model-source": {"displayText":"update the model source","export":true,"for_":[],"level":"","normative":true,"shortname":"model-element","spec":"model-element","status":"local","text":"update the model source","type":"dfn","url":"#update-the-model-source"},
 "https://dom.spec.whatwg.org/#concept-element-attributes-change-ext": {"displayText":"attribute change steps","export":true,"for_":[],"level":"1","normative":true,"shortname":"dom","spec":"dom","status":"current","text":"attribute change steps","type":"dfn","url":"https://dom.spec.whatwg.org/#concept-element-attributes-change-ext"},
@@ -3531,6 +3642,9 @@ let refsData = {
 "https://dom.spec.whatwg.org/#concept-tree-order": {"displayText":"tree order","export":true,"for_":[],"level":"1","normative":true,"shortname":"dom","spec":"dom","status":"current","text":"tree order","type":"dfn","url":"https://dom.spec.whatwg.org/#concept-tree-order"},
 "https://drafts.csswg.org/css-box-3/#content-box": {"displayText":"content box","export":true,"for_":[],"level":"3","normative":true,"shortname":"css-box","spec":"css-box-3","status":"current","text":"content box","type":"dfn","url":"https://drafts.csswg.org/css-box-3/#content-box"},
 "https://drafts.csswg.org/css-cascade-5/#used-value": {"displayText":"used value","export":true,"for_":[],"level":"5","normative":true,"shortname":"css-cascade","spec":"css-cascade-5","status":"current","text":"used value","type":"dfn","url":"https://drafts.csswg.org/css-cascade-5/#used-value"},
+"https://drafts.csswg.org/css-color-4/#parse-a-css-color-value": {"displayText":"parse a CSS <color> value","export":true,"for_":[],"level":"4","normative":true,"shortname":"css-color","spec":"css-color-4","status":"current","text":"parse a css <color> value","type":"dfn","url":"https://drafts.csswg.org/css-color-4/#parse-a-css-color-value"},
+"https://drafts.csswg.org/css-color-4/#valdef-color-currentcolor": {"displayText":"currentcolor","export":true,"for_":["<color>"],"level":"4","normative":true,"shortname":"css-color","spec":"css-color-4","status":"current","text":"currentcolor","type":"value","url":"https://drafts.csswg.org/css-color-4/#valdef-color-currentcolor"},
+"https://drafts.csswg.org/css-color-5/#typedef-color": {"displayText":"<color>","export":true,"for_":[],"level":"5","normative":true,"shortname":"css-color","spec":"css-color-5","status":"current","text":"<color>","type":"type","url":"https://drafts.csswg.org/css-color-5/#typedef-color"},
 "https://drafts.csswg.org/css-display-3/#replaced-element": {"displayText":"replaced element","export":true,"for_":[],"level":"3","normative":true,"shortname":"css-display","spec":"css-display-3","status":"current","text":"replaced element","type":"dfn","url":"https://drafts.csswg.org/css-display-3/#replaced-element"},
 "https://drafts.csswg.org/css-images-3/#default-object-size": {"displayText":"default object size","export":true,"for_":[],"level":"3","normative":true,"shortname":"css-images","spec":"css-images-3","status":"current","text":"default object size","type":"dfn","url":"https://drafts.csswg.org/css-images-3/#default-object-size"},
 "https://drafts.csswg.org/css-images-3/#natural-dimensions": {"displayText":"natural dimension","export":true,"for_":[],"level":"3","normative":true,"shortname":"css-images","spec":"css-images-3","status":"current","text":"natural dimension","type":"dfn","url":"https://drafts.csswg.org/css-images-3/#natural-dimensions"},
